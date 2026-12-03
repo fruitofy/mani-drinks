@@ -46,6 +46,10 @@ main{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sum div{background:var(--card);border-radius:18px;padding:12px 14px;border-inline-start:8px solid var(--in)}
 .sum div.o{border-color:var(--out)}
+.salebox{background:var(--out);color:#fff;border-radius:20px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.salebox span{font-size:22px;font-weight:800}
+.salebox b{font-size:34px;font-weight:800}
+.sum b.sm{font-size:24px}
 .sum b{display:block;font-size:34px;font-weight:800;line-height:1.1}
 .sum span{font-size:15px;color:var(--mute)}
 
@@ -148,12 +152,12 @@ main{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
 /* ---------- words ---------- */
 const T={
 ur:{app:'مانی ڈرنکس',in:'مال آیا',inS:'خریداری کا مال گودام میں',out:'دکان کو بھیجا',outS:'گودام سے دکان',see:'سٹاک دیکھیں',seeS:'تصویر دبائیں، مزید آپشن کھلیں گے',day:'آج کا حساب',dayS:'روزانہ کی خریداری اور ترسیل',
-scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
+scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
 saved:'محفوظ ہو گیا',pick:'یہ بارکوڈ نیا ہے۔ نیچے سے اس کی چیز چنیں۔',linked:'بارکوڈ جڑ گیا',noRead:'بارکوڈ نہیں پڑھا گیا۔ قریب سے صاف تصویر لیں۔',retry:'دوبارہ تصویر لیں',typeIt:'یا نمبر لکھیں',ok:'ٹھیک',
 low:'گودام میں اتنا مال نہیں ہے',entries:'اندراج',none:'کوئی اندراج نہیں',del:'یہ اندراج ہٹائیں؟',yes:'ہاں، ہٹائیں',no:'نہیں',today:'آج',
 trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں',conn:'فون آپس میں جوڑیں',code:'دکان کا کوڈ',codeH:'پہلا فون جو کوڈ رکھے، وہی کوڈ ہر فون میں ڈالیں (کم از کم 4 ہندسے)۔',badCode:'کوڈ غلط ہے',noNet:'انٹرنیٹ نہیں ہے',joined:'فون جڑ گیا',synced:'سب کچھ محفوظ ہے',pending:'بھیجنا باقی ہے',syncNow:'ابھی بھیجیں',solo:'یہ فون ابھی جڑا نہیں۔ اندراج صرف اسی فون میں ہیں۔'},
 en:{app:'Mani Drinks',in:'Stock In',inS:'Purchased goods into godam',out:'Sent to Shop',outS:'Godam to shop',see:'See Stock',seeS:'Tap a picture for more options',day:'Today',dayS:'Daily purchase and transfer record',
-scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
+scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
 saved:'Saved',pick:'New barcode. Pick its product below.',linked:'Barcode linked',noRead:'Could not read the barcode. Take a closer, clear photo.',retry:'Take photo again',typeIt:'Or type the number',ok:'OK',
 low:'Not enough stock in godam',entries:'entries',none:'No entries',del:'Remove this entry?',yes:'Yes, remove',no:'No',today:'Today',
 trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode',conn:'Connect the phones',code:'Shop code',codeH:'The first phone sets the code. Enter the same code on every phone (at least 4 characters).',badCode:'Wrong code',noNet:'No internet',joined:'Phone connected',synced:'Everything is saved',pending:'waiting to upload',syncNow:'Upload now',solo:'This phone is not connected yet. Entries are on this phone only.'}
@@ -269,8 +273,10 @@ function prods(){
 function day(){
   const d=new Date(S.day+'T12:00:00'),isT=S.day===ymd(new Date());
   const rows=k=>{const l=TX.filter(x=>x.d===S.day&&x.k===k).slice().reverse();
-    return l.length?l.map(x=>{const p=BYID[x.p];if(!p)return '';return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+(x.a?' · <span class="num">'+money(x.a)+'</span>':'')+'</span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
+    return l.length?l.map(x=>{const p=BYID[x.p];if(!p)return '';return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+(x.a?' · <span class="num">'+money(x.a)+'</span>':'')+(x.s?' · <span class="num">'+money(x.s)+'</span>':'')+'</span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
   return '<div class="daynav"><button data-a="day" data-n="-1" aria-label="previous day">'+(S.lang==='ur'?'→':'←')+'</button><b class="num">'+(isT?'<span class="u">'+t('today')+'</span> · ':'')+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</b><button data-a="day" data-n="1" aria-label="next day" '+(isT?'disabled style="opacity:.3"':'')+'>'+(S.lang==='ur'?'←':'→')+'</button></div>'+
+   (function(){const L=TX.filter(x=>x.d===S.day),a=L.reduce((n,x)=>n+(x.k==='in'&&x.a||0),0),sl=L.reduce((n,x)=>n+(x.k==='out'&&x.s||0),0),pf=L.reduce((n,x)=>n+(x.k==='out'&&x.s&&x.c?x.s-x.c:0),0);
+     return '<div class="salebox"><span class="u">'+t('sale')+'</span><b class="num">'+money(sl)+'</b></div><div class="sum"><div><b class="num sm">'+money(a)+'</b><span class="u">'+t('in')+'</span></div><div class="o"><b class="num sm" style="color:var(--'+(pf<0?'bad':'in')+')">'+money(pf)+'</b><span class="u">'+t('profit')+'</span></div></div>'})()+
    '<div class="sec u"><i></i>'+t('in')+(function(){const a=TX.filter(x=>x.d===S.day&&x.k==='in'&&x.a).reduce((n,x)=>n+x.a,0);return a?' · <span class="num">'+money(a)+'</span>':''})()+'</div>'+rows('in')+'<div class="sec o u"><i></i>'+t('out')+'</div>'+rows('out');
 }
 
@@ -282,6 +288,8 @@ function head(p,sub){return '<div class="top">'+pic(p)+'<div style="flex:1;min-w
 const padH=(a,dot)=>'<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(d=>'<button data-a="'+a+'" data-d="'+d+'">'+d+'</button>').join('')+(dot?'<button data-a="'+a+'" data-d=".">.</button>':'<button data-a="'+a+'" data-d="c" aria-label="clear">C</button>')+'<button data-a="'+a+'" data-d="0">0</button><button data-a="'+a+'" data-d="b" aria-label="backspace">⌫</button></div>';
 const padKey=(cur,d,max)=>d==='c'?'':d==='b'?cur.slice(0,-1):d==='.'?(cur.includes('.')?cur:(cur||'0')+'.'):cur.length<(max||4)?(cur==='0'?'':cur)+d:cur;
 const money=n=>'Rs '+(Math.round(n*100)/100).toLocaleString('en');
+function saleVal(p,n){const r=RATE[p.id]||{},z={c:ppc(p),d:ppd(p),p:1};let tot=0;
+  for(const k of ['c','d','p']){const q=n[k]||0;if(!q)continue;const u=r[k]!=null?r[k]:r.p!=null?r.p*z[k]:(k==='c'&&r.d!=null)?r.d*n1(p):null;if(u==null)return null;tot+=q*u}return Math.round(tot)}
 const unitCost=p=>{const b=(RATE[p.id]||{}).b;return b?{c:b,d:b/n1(p),p:b/ppc(p)}:null};
 function qPcs(){const p=Q.p,v=k=>parseInt(Q.n[k]||'0',10);return v('c')*ppc(p)+v('d')*ppd(p)+v('p')}
 function qtySheet(p,mode){
@@ -292,7 +300,7 @@ function qtySheet(p,mode){
   if(un.length>1)h+='<div class="units" style="grid-template-columns:repeat('+un.length+',1fr)">'+un.map(([k,ic,n])=>'<button class="unit" data-a="unit" data-u="'+k+'" aria-pressed="'+(Q.u===k)+'"><span class="big">'+ic+'</span><span class="u">'+t(W[k])+'</span><b class="num cnt">'+(Q.n[k]||'0')+'</b><small class="num">× '+n+'</small></button>').join('')+'</div>';
   h+='<div class="sz"><button data-a="setn" data-w="ppc" data-f="q"><span class="u">1 '+t('carton')+' =</span> <b class="num">'+n1(p)+'</b> <span class="u">'+t('box')+'</span> ✎</button><button data-a="setn" data-w="ppd" data-f="q"><span class="u">1 '+t('box')+' =</span> <b class="num">'+ppd(p)+'</b> <span class="u">'+t('piece')+'</span> ✎</button><button data-a="rates" data-f="q">💰 <span class="u">'+t('rate')+'</span> ✎</button></div>';
   h+='<div class="qty"><b class="num">'+(Q.n[Q.u]||'0')+'</b><span class="u">'+t(W[Q.u])+'</span></div>';
-  if(pcs)h+='<div class="tot u">'+t('total')+': '+fmt(pcs,p)+(un.length>1?' <span class="num">= '+pcs+'</span> '+t('piece'):'')+(mode==='in'&&unitCost(p)?' · <span class="num">'+money(pcs*unitCost(p).p)+'</span>':'')+'</div>';
+  if(pcs)h+='<div class="tot u">'+t('total')+': '+fmt(pcs,p)+(un.length>1?' <span class="num">= '+pcs+'</span> '+t('piece'):'')+(mode==='in'&&unitCost(p)?' · <span class="num">'+money(pcs*unitCost(p).p)+'</span>':'')+(mode==='out'&&saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0})!=null?' · <span class="num">'+money(saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}))+'</span>':'')+'</div>';
   if(mode==='out'&&pcs>g)h+='<div class="warn u">⚠ '+t('low')+'</div>';
   h+=padH('key')+'<button class="go" data-a="save" '+(pcs?'':'disabled')+'><span>✓</span><span class="u">'+t('save')+'</span></button>';
   openSheet(h,mode);
@@ -363,7 +371,7 @@ const A={
  unit(el){Q.u=el.dataset.u;qtySheet(Q.p,Q.mode)},
  key(el){Q.n[Q.u]=padKey(Q.n[Q.u],el.dataset.d);qtySheet(Q.p,Q.mode)},
  save(){const pcs=qPcs();if(!pcs)return;const p=Q.p,now=new Date();
-   const x={i:uid(),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:pcs,n:{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}};if(Q.mode==='in'&&unitCost(p))x.a=Math.round(pcs*unitCost(p).p);TX.push(x);
+   const x={i:uid(),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:pcs,n:{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}};if(Q.mode==='in'&&unitCost(p))x.a=Math.round(pcs*unitCost(p).p);if(Q.mode==='out'){const sv=saleVal(p,x.n);if(sv!=null)x.s=sv;if(unitCost(p))x.c=Math.round(pcs*unitCost(p).p)}TX.push(x);
    const ok=keep('md_tx',TX);emit('tx',x,x.i);closeSheet();render();toast('✓ '+t('saved'),!ok)},
  setn(el){const f=el.dataset.f==='q';N={p:f?Q.p:O,w:el.dataset.w,n:'',f};numSheet()},
  nkey(el){N.n=padKey(N.n,el.dataset.d,N.w==='rate'?8:4);numSheet()},
