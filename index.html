@@ -106,6 +106,7 @@ main{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
 .two div+div{background:var(--out-soft)}
 .two b{display:block;font-size:22px;font-weight:800}
 .two span{font-size:14px;color:var(--mute)}
+.two em{display:block;font-style:normal;font-weight:800;font-size:20px}
 .sz{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .step em{font-style:normal;font-weight:800;font-size:17px}
 .sz button{background:var(--paper);border:2px dashed var(--line);border-radius:12px;padding:4px 4px;font-size:13px;font-weight:700}
@@ -291,6 +292,7 @@ const money=n=>'Rs '+(Math.round(n*100)/100).toLocaleString('en');
 function saleVal(p,n){const r=RATE[p.id]||{},z={c:ppc(p),d:ppd(p),p:1};let tot=0;
   for(const k of ['c','d','p']){const q=n[k]||0;if(!q)continue;const u=r[k]!=null?r[k]:r.p!=null?r.p*z[k]:(k==='c'&&r.d!=null)?r.d*n1(p):null;if(u==null)return null;tot+=q*u}return Math.round(tot)}
 function txVal(x){if(x.s!=null)return x.s;const p=BYID[x.p];if(!p)return 0;const v=saleVal(p,(x.n&&typeof x.n==='object')?x.n:{p:x.q});return v==null?0:v}
+function stockVal(q,p){if(q<=0)return 0;const C=ppc(p),D=ppd(p),n={c:0,d:0,p:0};if(n1(p)>1){n.c=Math.floor(q/C);q%=C}if(D>1){n.d=Math.floor(q/D);q%=D}n.p=q;return saleVal(p,n)}
 function costVal(x){if(x.a!=null)return x.a;const p=BYID[x.p],c=p&&unitCost(p);return c?Math.round(x.q*c.p):0}
 const unitCost=p=>{const b=(RATE[p.id]||{}).b;return b?{c:b,d:b/n1(p),p:b/ppc(p)}:null};
 function qPcs(){const p=Q.p,v=k=>parseInt(Q.n[k]||'0',10);return v('c')*ppc(p)+v('d')*ppd(p)+v('p')}
@@ -319,7 +321,8 @@ function rateSheet(p){const r=RATE[p.id]||{},c=unitCost(p),W={c:'carton',d:'box'
   h+='<button class="go" data-a="rdone"><span>✓</span><span class="u">'+t('ok')+'</span></button>';O=p;openSheet(h,'see')}
 function optSheet(p){
   const st=stockAll()[p.id]||{g:0,s:0},hasBar=Object.keys(BAR).some(b=>BAR[b]===p.id);
-  openSheet(head(p)+'<div class="two"><div><b class="u">'+fmt(st.g,p)+'</b><span class="u">'+t('godam')+'</span></div><div><b class="u">'+fmt(st.s,p)+'</b><span class="u">'+t('shop')+'</span></div></div>'+
+  openSheet(head(p)+(function(){const c=unitCost(p),v=q=>{const x=stockVal(q,p);return '<em class="num">'+(x==null?'Rs –':money(x))+'</em>'};
+     return '<div class="two"><div><b class="u">'+fmt(st.g,p)+'</b>'+v(st.g)+'<span class="u">'+t('godam')+'</span></div><div><b class="u">'+fmt(st.s,p)+'</b>'+v(st.s)+'<span class="u">'+t('shop')+'</span></div></div>'+(c?'<div class="tot u">'+t('atBuy')+': '+t('godam')+' <span class="num">'+money(Math.max(0,st.g)*c.p)+'</span> · '+t('shop')+' <span class="num">'+money(Math.max(0,st.s)*c.p)+'</span></div>':'')})()+
    '<div class="opts"><button class="opt in" data-a="oq" data-m="in"><span class="big">📥</span><span class="u">'+t('in')+'</span></button><button class="opt out" data-a="oq" data-m="out"><span class="big">🏪</span><span class="u">'+t('out')+'</span></button>'+
    '<button class="opt" data-a="photo"><span class="big">🖼️</span><span class="u">'+t('photo')+'</span></button><button class="opt" data-a="scanlink"><span class="big">'+(hasBar?'✅':'📷')+'</span><span class="u">'+t(hasBar?'barOk':'bar')+'</span></button></div>'+
    '<button class="step" data-a="rates"><span class="u">💰 '+t('rate')+'</span><b class="num">'+((RATE[p.id]||{}).p?money(RATE[p.id].p):'–')+' ✎</b></button><button class="step" data-a="setn" data-w="ppc"><span class="u">'+t('inCarB')+'</span><b class="num">'+n1(p)+' ✎</b></button><button class="step" data-a="setn" data-w="ppd"><span class="u">'+t('inBox')+'</span><b class="num">'+ppd(p)+' ✎</b></button>','see');
