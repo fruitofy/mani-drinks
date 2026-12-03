@@ -145,12 +145,12 @@ ur:{app:'مانی ڈرنکس',in:'مال آیا',inS:'خریداری کا مال
 scan:'بارکوڈ سکین کریں',carton:'کاٹن',piece:'پیس',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
 saved:'محفوظ ہو گیا',pick:'یہ بارکوڈ نیا ہے۔ نیچے سے اس کی چیز چنیں۔',linked:'بارکوڈ جڑ گیا',noRead:'بارکوڈ نہیں پڑھا گیا۔ قریب سے صاف تصویر لیں۔',retry:'دوبارہ تصویر لیں',typeIt:'یا نمبر لکھیں',ok:'ٹھیک',
 low:'گودام میں اتنا مال نہیں ہے',entries:'اندراج',none:'کوئی اندراج نہیں',del:'یہ اندراج ہٹائیں؟',yes:'ہاں، ہٹائیں',no:'نہیں',today:'آج',
-trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں'},
+trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں',conn:'فون آپس میں جوڑیں',code:'دکان کا کوڈ',codeH:'پہلا فون جو کوڈ رکھے، وہی کوڈ ہر فون میں ڈالیں (کم از کم 4 ہندسے)۔',badCode:'کوڈ غلط ہے',noNet:'انٹرنیٹ نہیں ہے',joined:'فون جڑ گیا',synced:'سب کچھ محفوظ ہے',pending:'بھیجنا باقی ہے',syncNow:'ابھی بھیجیں',solo:'یہ فون ابھی جڑا نہیں۔ اندراج صرف اسی فون میں ہیں۔'},
 en:{app:'Mani Drinks',in:'Stock In',inS:'Purchased goods into godam',out:'Sent to Shop',outS:'Godam to shop',see:'See Stock',seeS:'Tap a picture for more options',day:'Today',dayS:'Daily purchase and transfer record',
 scan:'Scan barcode',carton:'Carton',piece:'Piece',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
 saved:'Saved',pick:'New barcode. Pick its product below.',linked:'Barcode linked',noRead:'Could not read the barcode. Take a closer, clear photo.',retry:'Take photo again',typeIt:'Or type the number',ok:'OK',
 low:'Not enough stock in godam',entries:'entries',none:'No entries',del:'Remove this entry?',yes:'Yes, remove',no:'No',today:'Today',
-trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode'}
+trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode',conn:'Connect the phones',code:'Shop code',codeH:'The first phone sets the code. Enter the same code on every phone (at least 4 characters).',badCode:'Wrong code',noNet:'No internet',joined:'Phone connected',synced:'Everything is saved',pending:'waiting to upload',syncNow:'Upload now',solo:'This phone is not connected yet. Entries are on this phone only.'}
 };
 
 /* ---------- product list (from the shop's own list; carton sizes can be corrected in the app) ---------- */
@@ -185,6 +185,36 @@ const mem={};
 function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function keep(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{});
+let OUT=load('md_out',[]),SEQ=load('md_seq',0),CODE=load('md_code',''),DEL=load('md_del',{});
+const SB='https://ytqwaniyrwippvaoldjg.supabase.co',KEY='sb_publishable_goUM701a3rJoAwaIu7aPDg_M7A73Lc1';
+const uid=()=>Date.now()+'-'+Math.floor(Math.random()*1e6);
+function emit(e,v,i){OUT.push({i:i||uid(),e,v});keep('md_out',OUT);dot();sync()}
+function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ph',PH);keep('md_del',DEL)}
+function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
+  case 'tx':if(DEL[v.i]||TX.some(x=>x.i===v.i))return false;TX.push(v);return true;
+  case 'del':if(DEL[v])return false;DEL[v]=1;TX=TX.filter(x=>x.i!==v);return true;
+  case 'bar':if(BAR[v.c]===v.p)return false;BAR[v.c]=v.p;return true;
+  case 'ppc':if(PPC[v.p]===v.n)return false;PPC[v.p]=v.n;return true;
+  case 'ph':if(PH[v.p]===v.d)return false;PH[v.p]=v.d;return true}return false}
+async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok){const e=new Error(await r.text());e.status=r.status;throw e}return r.json()}
+let syncing=false,syncErr=false;
+async function sync(){
+  if(!CODE||syncing)return;syncing=true;let changed=false;
+  try{
+    while(OUT.length){const part=OUT.slice(0,25);await rpc('md_push',{c:CODE,evs:part});const ids=new Set(part.map(e=>e.i));OUT=OUT.filter(e=>!ids.has(e.i));keep('md_out',OUT)}
+    for(;;){const rows=await rpc('md_pull',{c:CODE,since:Math.max(0,SEQ-40)});let max=SEQ;const last=new Map(),list=[];
+      rows.forEach(r=>{if(r.seq>max)max=r.seq;const d=r.data;if(!d)return;if(d.e==='tx'||d.e==='del')list.push(d);else last.set(d.e+':'+(d.e==='bar'?d.v.c:d.v.p),d)});
+      list.concat([...last.values()]).forEach(d=>{if(applyEv(d))changed=true});
+      const adv=max>SEQ;SEQ=max;keep('md_seq',SEQ);if(rows.length<300||!adv)break}
+    syncErr=false;
+  }catch(e){syncErr=true}
+  syncing=false;
+  if(changed){saveAll();if(!veil.classList.contains('on'))render(true)}
+  dot();
+}
+function dot(){const e=document.getElementById('st');if(!e)return;e.textContent=!CODE?'🔗':OUT.length?'⏳ '+OUT.length:syncErr?'📴':'✓';e.style.background=!CODE?'#e0b100':OUT.length||syncErr?'rgba(255,255,255,.18)':'#178a4c'}
+function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
 const S={lang:load('md_lang','ur'),view:'home',mode:null,cat:null,day:ymd(new Date()),pend:null};
 const t=k=>T[S.lang][k];
 const ppc=p=>PPC[p.id]||p.ppc0;
@@ -201,22 +231,22 @@ function pic(p){if(PH[p.id])return '<div class="pic"><img alt="" src="'+PH[p.id]
 
 /* ---------- screens ---------- */
 const app=document.getElementById('app'),veil=document.getElementById('veil');
-function render(){
+function render(quiet){
   document.body.className=S.lang;document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ur'?'rtl':'ltr';
   const v=S.view;let h='';
   const tone=S.mode==='in'?'in':S.mode==='out'?'out':S.mode==='see'?'see':'';
   const title=v==='home'?t('app'):v==='day'?t('day'):(S.cat&&v==='prods'?(S.lang==='ur'?S.cat.ur:S.cat.en):t(S.mode));
   h+='<header class="bar '+tone+'">'+(v==='home'?'':'<button class="back" data-a="back" aria-label="back">'+(S.lang==='ur'?'→':'←')+'</button>')+
-     '<h1 class="u">'+esc(title)+'</h1><button class="lang" data-a="lang">'+(S.lang==='ur'?'EN':'اردو')+'</button></header><main>';
+     '<h1 class="u">'+esc(title)+'</h1><button class="lang num" id="st" data-a="conn" aria-label="sync"></button><button class="lang" data-a="lang">'+(S.lang==='ur'?'EN':'اردو')+'</button></header><main>';
   if(v==='home')h+=home();else if(v==='cats')h+=cats();else if(v==='prods')h+=prods();else h+=day();
-  app.innerHTML=h+'</main>';window.scrollTo(0,0);
+  app.innerHTML=h+'</main>';if(!quiet)window.scrollTo(0,0);dot();
 }
 function home(){
   const td=ymd(new Date()),a=TX.filter(x=>x.d===td&&x.k==='in').length,b=TX.filter(x=>x.d===td&&x.k==='out').length;
   const job=(m,ic)=>'<button class="job '+m+'" data-a="go" data-m="'+m+'"><span class="big">'+ic+'</span><span><b class="u">'+t(m)+'</b><small class="u">'+t(m+'S')+'</small></span></button>';
   return job('in','📥')+job('out','🏪')+job('see','📦')+
    '<div class="sum"><div><b class="num">'+a+'</b><span class="u">'+t('in')+' · '+t('today')+'</span></div><div class="o"><b class="num">'+b+'</b><span class="u">'+t('out')+' · '+t('today')+'</span></div></div>'+
-   job('day','🧾')+'<p class="note u">'+t('trial')+'</p>';
+   job('day','🧾')+(CODE?'':'<button class="scan" style="background:#e0b100;color:#152238" data-a="conn"><span class="big">🔗</span><span class="u">'+t('conn')+'</span></button><p class="note u">'+t('solo')+'</p>');
 }
 function scanBtn(){return (S.mode==='see'?'':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
   (S.pend?'<div class="link-banner u">'+t('pick')+' <span class="num">'+esc(S.pend)+'</span> <button class="lang" style="background:var(--ink)" data-a="drop">'+t('cancel')+'</button></div>':'')}
@@ -272,7 +302,7 @@ async function readCode(file){
 }
 function gotCode(code){
   code=String(code).trim();if(!code)return;
-  if(scanFor&&scanFor.link){BAR[code]=scanFor.link.id;keep('md_bar',BAR);const p=scanFor.link;scanFor=null;toast(t('linked'));optSheet(p);return}
+  if(scanFor&&scanFor.link){BAR[code]=scanFor.link.id;keep('md_bar',BAR);emit('bar',{c:code,p:scanFor.link.id});const p=scanFor.link;scanFor=null;toast(t('linked'));optSheet(p);return}
   const p=BYID[BAR[code]];
   if(p){closeSheet();qtySheet(p,S.mode)}
   else{S.pend=code;closeSheet();S.view='cats';S.cat=null;render()}
@@ -292,7 +322,7 @@ async function startScan(){
 function failSheet(){openSheet('<div class="top"><h2 class="u">'+t('noRead')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><button class="scan" data-a="rescan"><span class="big">📷</span><span class="u">'+t('retry')+'</span></button><label class="u" for="code">'+t('typeIt')+'</label><div class="field"><input id="code" inputmode="numeric" autocomplete="off"><button data-a="typed" class="u">'+t('ok')+'</button></div>','see')}
 document.getElementById('fScan').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast(t('reading'));const c=await readCode(f);if(c)gotCode(c);else failSheet()});
 document.getElementById('fPhoto').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f||!O)return;const p=O,img=new Image(),url=URL.createObjectURL(f);
-  img.onload=()=>{const z=200,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);PH[p.id]=c.toDataURL('image/jpeg',.6);keep('md_ph',PH);render();optSheet(p);toast(t('saved'))};
+  img.onload=()=>{const z=200,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);PH[p.id]=c.toDataURL('image/jpeg',.6);keep('md_ph',PH);emit('ph',{p:p.id,d:PH[p.id]});render();optSheet(p);toast(t('saved'))};
   img.onerror=()=>URL.revokeObjectURL(url);img.src=url});
 
 /* ---------- actions ---------- */
@@ -301,14 +331,14 @@ const A={
  go(el){const m=el.dataset.m;if(m==='day'){S.view='day';S.mode=null;S.day=ymd(new Date())}else{S.mode=m;S.view='cats'}render()},
  back(){if(S.view==='prods'){S.view='cats';S.cat=null}else{S.view='home';S.mode=null;S.pend=null}render()},
  cat(el){S.cat=CATS[+el.dataset.i];S.view='prods';render()},
- prod(el){const p=BYID[el.dataset.id];if(S.pend){BAR[S.pend]=p.id;keep('md_bar',BAR);S.pend=null;toast(t('linked'));render();if(S.mode!=='see')qtySheet(p,S.mode);return}
+ prod(el){const p=BYID[el.dataset.id];if(S.pend){BAR[S.pend]=p.id;keep('md_bar',BAR);emit('bar',{c:S.pend,p:p.id});S.pend=null;toast(t('linked'));render();if(S.mode!=='see')qtySheet(p,S.mode);return}
    if(S.mode==='see')optSheet(p);else qtySheet(p,S.mode)},
  close(){closeSheet()},
  unit(el){Q.u=el.dataset.u;qtySheet(Q.p,Q.mode)},
  key(el){const d=el.dataset.d;if(d==='c')Q.n='';else if(d==='b')Q.n=Q.n.slice(0,-1);else if(Q.n.length<4)Q.n=(Q.n==='0'?'':Q.n)+d;qtySheet(Q.p,Q.mode)},
  save(){const num=parseInt(Q.n||'0',10);if(!num)return;const p=Q.p,now=new Date();
-   TX.push({i:now.getTime()+'-'+Math.floor(Math.random()*1e4),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:Q.u==='c'?num*ppc(p):num,u:Q.u,n:num});
-   const ok=keep('md_tx',TX);closeSheet();render();toast('✓ '+t('saved'),!ok)},
+   const x={i:uid(),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:Q.u==='c'?num*ppc(p):num,u:Q.u,n:num};TX.push(x);
+   const ok=keep('md_tx',TX);emit('tx',x,x.i);closeSheet();render();toast('✓ '+t('saved'),!ok)},
  oq(el){const p=O;Q=null;qtySheet(p,el.dataset.m);S.mode='see'},
  photo(){document.getElementById('fPhoto').click()},
  scan(){scanFor=null;startScan()},
@@ -316,13 +346,20 @@ const A={
  rescan(){document.getElementById('fScan').click()},
  typed(){const v=document.getElementById('code').value;if(v.trim()){stopScan();gotCode(v)}},
  drop(){S.pend=null;render()},
- ppc(el){const p=O,n=Math.max(1,ppc(p)+(+el.dataset.n));PPC[p.id]=n;keep('md_ppc',PPC);optSheet(p)},
+ ppc(el){const p=O,n=Math.max(1,ppc(p)+(+el.dataset.n));PPC[p.id]=n;keep('md_ppc',PPC);emit('ppc',{p:p.id,n});optSheet(p)},
  day(el){const d=new Date(S.day+'T12:00:00');d.setDate(d.getDate()+(+el.dataset.n));if(ymd(d)>ymd(new Date()))return;S.day=ymd(d);render()},
  del(el){openSheet('<div class="top"><h2 class="u">'+t('del')+'</h2></div><div class="opts"><button class="opt out" data-a="delok" data-i="'+el.dataset.i+'"><span class="u">'+t('yes')+'</span></button><button class="opt" data-a="close"><span class="u">'+t('no')+'</span></button></div>','out')},
- delok(el){TX=TX.filter(x=>x.i!==el.dataset.i);keep('md_tx',TX);closeSheet();render()}
+ conn(){if(CODE){openSheet('<div class="top"><h2 class="u">'+(OUT.length?'<span class="num">'+OUT.length+'</span> '+t('pending'):'✓ '+t('synced'))+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><button class="scan" data-a="syncnow"><span class="big">🔄</span><span class="u">'+t('syncNow')+'</span></button>','see');return}
+   openSheet('<div class="top"><h2 class="u">'+t('conn')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><p class="u" style="margin:0">'+t('codeH')+'</p><label class="u" for="shopcode">'+t('code')+'</label><div class="field"><input id="shopcode" inputmode="numeric" autocomplete="off"><button data-a="join" class="u">'+t('ok')+'</button></div>','see')},
+ async join(){const c=document.getElementById('shopcode').value.trim();if(c.length<4){toast(t('codeH'),true);return}
+   try{await rpc('md_pull',{c,since:1e15})}catch(e){toast(t(e.status===400?'badCode':'noNet'),true);return}
+   CODE=c;keep('md_code',c);migrate();closeSheet();render();toast('✓ '+t('joined'));sync()},
+ async syncnow(){closeSheet();await sync();toast(OUT.length?t('noNet'):'✓ '+t('synced'),!!OUT.length)},
+ delok(el){const id=el.dataset.i;TX=TX.filter(x=>x.i!==id);DEL[id]=1;keep('md_del',DEL);keep('md_tx',TX);emit('del',id);closeSheet();render()}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&!el.disabled){A[el.dataset.a](el);return}if(e.target===veil)closeSheet()});
 render();
+sync();setInterval(sync,20000);window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 </script>
 </body>
