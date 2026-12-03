@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mani Drinks</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#152238">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: one thumb-reach column; colour tells the job (green = stock in, orange = to shop, blue = look). */
+  --paper:#eef1f4; --card:#ffffff; --ink:#152238; --mute:#5c6b80; --line:#d5dbe3;
+  --in:#178a4c; --in-soft:#dff3e7; --out:#d9480f; --out-soft:#ffe8dc; --see:#1b5fc4; --see-soft:#e1ecfb; --bad:#c81e1e;
+  --lat:"Baloo 2","Segoe UI",Roboto,Arial,sans-serif; --urd:"Noto Nastaliq Urdu","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--lat);font-size:18px;line-height:1.35}
+body.ur .u{font-family:var(--urd);line-height:2.1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#app{max-width:560px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;background:var(--paper)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.num{font-family:var(--lat);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+/* header */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--ink);color:#fff;min-height:64px}
+.bar.in{background:var(--in)} .bar.out{background:var(--out)} .bar.see{background:var(--see)}
+.bar h1{margin:0;font-size:22px;font-weight:800;flex:1;min-width:0}
+.bar .back{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.2);font-size:26px;font-weight:800;color:#fff;flex:none}
+.bar .lang{padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:16px;flex:none}
+main{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
+
+/* home */
+.job{display:flex;align-items:center;gap:16px;padding:18px;border-radius:22px;color:#fff;text-align:start;width:100%;min-height:104px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.job:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.job .big{font-size:52px;line-height:1;flex:none}
+.job b{display:block;font-size:26px;font-weight:800}
+.job small{display:block;font-size:16px;opacity:.92}
+.job.in{background:var(--in)} .job.out{background:var(--out)} .job.see{background:var(--see)} .job.day{background:var(--ink)}
+.note{font-size:14px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:10px 14px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum div{background:var(--card);border-radius:18px;padding:12px 14px;border-inline-start:8px solid var(--in)}
+.sum div.o{border-color:var(--out)}
+.sum b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.sum span{font-size:15px;color:var(--mute)}
+
+/* scan button */
+.scan{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px;border-radius:20px;background:var(--ink);color:#fff;font-size:22px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.scan .big{font-size:34px}
+.link-banner{background:#fff4c2;border:2px solid #e0b100;border-radius:16px;padding:10px 14px;font-weight:700}
+
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:460px){.grid.p{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:center;box-shadow:0 3px 0 var(--line);position:relative;min-width:0}
+.tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.pic{aspect-ratio:1/1;width:100%;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;overflow:hidden}
+.cat .pic{aspect-ratio:4/3;font-size:72px}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .ini{font-size:30px;font-weight:800;letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.2);padding:6px;overflow-wrap:anywhere;line-height:1.05}
+.tile .nm{padding:8px 8px 10px;font-weight:700;font-size:16px;line-height:1.2;overflow-wrap:anywhere}
+.cat .nm{font-size:20px}
+.cat .nm small{display:block;font-size:13px;color:var(--mute);font-weight:500;font-family:var(--lat);line-height:1.2}
+.badge{position:absolute;top:8px;inset-inline-start:8px;background:#fff;color:var(--ink);border-radius:999px;padding:2px 10px;font-weight:800;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.badge.zero{background:#f1f3f5;color:var(--mute)} .badge.neg{background:var(--bad);color:#fff}
+
+/* sheet */
+#veil{position:fixed;inset:0;background:rgba(21,34,56,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+#veil.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:14px 16px 18px;max-height:96%;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.sheet .top{display:flex;align-items:center;gap:12px}
+.sheet .top .pic{width:84px;flex:none;border-radius:18px;font-size:44px}
+.sheet .top .pic .ini{font-size:18px}
+.sheet .top h2{margin:0;font-size:21px;font-weight:800;flex:1;min-width:0;overflow-wrap:anywhere}
+.sheet .top p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.x{width:46px;height:46px;border-radius:14px;background:var(--paper);font-size:24px;font-weight:800;flex:none}
+.units{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.unit{padding:10px;border-radius:18px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.unit .big{font-size:38px;line-height:1}
+.unit small{font-size:13px;color:var(--mute);font-weight:500}
+.unit[aria-pressed="true"]{border-color:var(--tone);background:var(--tone-soft)}
+.qty{display:flex;align-items:baseline;justify-content:center;gap:12px;background:var(--paper);border-radius:18px;padding:6px 12px;min-height:76px}
+.qty b{font-size:56px;font-weight:800;line-height:1}
+.qty span{font-size:18px;color:var(--mute)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;direction:ltr}
+.pad button{height:60px;border-radius:16px;background:var(--paper);font-size:30px;font-weight:800}
+.pad button:active{background:var(--line)}
+.go{height:68px;border-radius:20px;background:var(--tone);color:#fff;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.go[disabled]{opacity:.4}
+.warn{color:var(--bad);font-weight:700;font-size:15px;text-align:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border-radius:18px;padding:14px 8px;font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--paper);min-height:96px;justify-content:center}
+.opt .big{font-size:36px;line-height:1}
+.opt.in{background:var(--in);color:#fff} .opt.out{background:var(--out);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two div{border-radius:16px;padding:10px;text-align:center;background:var(--in-soft)}
+.two div+div{background:var(--out-soft)}
+.two b{display:block;font-size:22px;font-weight:800}
+.two span{font-size:14px;color:var(--mute)}
+.step{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--paper);border-radius:16px;padding:8px 12px}
+.step button{width:48px;height:48px;border-radius:14px;background:#fff;font-size:26px;font-weight:800}
+.step b{font-size:26px;font-weight:800;min-width:48px;text-align:center}
+.field{display:flex;gap:8px}
+.field input{flex:1;min-width:0;height:54px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:inherit;font-size:22px;direction:ltr}
+.field button{height:54px;padding:0 18px;border-radius:14px;background:var(--ink);color:#fff;font-weight:800}
+
+/* day list */
+.daynav{display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--card);border-radius:18px;padding:8px}
+.daynav button{width:52px;height:52px;border-radius:14px;background:var(--paper);font-size:24px;font-weight:800}
+.daynav b{font-size:20px;font-weight:800}
+.sec{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;margin-top:4px}
+.sec i{width:14px;height:14px;border-radius:4px;background:var(--in);display:inline-block} .sec.o i{background:var(--out)}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:8px;border-inline-start:8px solid var(--in)}
+.row.o{border-color:var(--out)}
+.row .pic{width:56px;flex:none;border-radius:12px;font-size:30px}
+.row .pic .ini{font-size:12px}
+.row .mid{flex:1;min-width:0}
+.row .mid b{display:block;font-size:16px;overflow-wrap:anywhere;line-height:1.2}
+.row .mid span{font-size:15px;color:var(--mute)}
+.row .del{width:44px;height:44px;border-radius:12px;background:var(--paper);font-size:20px;flex:none}
+.empty{color:var(--mute);text-align:center;padding:14px;background:var(--card);border-radius:16px}
+.cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam i{position:absolute;left:8%;right:8%;top:50%;height:3px;background:#ff3b30;box-shadow:0 0 12px #ff3b30}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-weight:800;font-size:19px;z-index:40;display:none;max-width:90%;text-align:center}
+#toast.on{display:block} #toast.bad{background:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="ur">
+<div id="app"></div>
+<div id="veil"></div>
+<div id="toast" role="status"></div>
+<input type="file" id="fScan" accept="image/*" capture="environment" hidden>
+<input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
+<script>
+/* ---------- words ---------- */
+const T={
+ur:{app:'مانی ڈرنکس',in:'مال آیا',inS:'خریداری کا مال گودام میں',out:'دکان کو بھیجا',outS:'گودام سے دکان',see:'سٹاک دیکھیں',seeS:'تصویر دبائیں، مزید آپشن کھلیں گے',day:'آج کا حساب',dayS:'روزانہ کی خریداری اور ترسیل',
+scan:'بارکوڈ سکین کریں',carton:'کاٹن',piece:'پیس',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
+saved:'محفوظ ہو گیا',pick:'یہ بارکوڈ نیا ہے۔ نیچے سے اس کی چیز چنیں۔',linked:'بارکوڈ جڑ گیا',noRead:'بارکوڈ نہیں پڑھا گیا۔ قریب سے صاف تصویر لیں۔',retry:'دوبارہ تصویر لیں',typeIt:'یا نمبر لکھیں',ok:'ٹھیک',
+low:'گودام میں اتنا مال نہیں ہے',entries:'اندراج',none:'کوئی اندراج نہیں',del:'یہ اندراج ہٹائیں؟',yes:'ہاں، ہٹائیں',no:'نہیں',today:'آج',
+trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں'},
+en:{app:'Mani Drinks',in:'Stock In',inS:'Purchased goods into godam',out:'Sent to Shop',outS:'Godam to shop',see:'See Stock',seeS:'Tap a picture for more options',day:'Today',dayS:'Daily purchase and transfer record',
+scan:'Scan barcode',carton:'Carton',piece:'Piece',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
+saved:'Saved',pick:'New barcode. Pick its product below.',linked:'Barcode linked',noRead:'Could not read the barcode. Take a closer, clear photo.',retry:'Take photo again',typeIt:'Or type the number',ok:'OK',
+low:'Not enough stock in godam',entries:'entries',none:'No entries',del:'Remove this entry?',yes:'Yes, remove',no:'No',today:'Today',
+trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode'}
+};
+
+/* ---------- product list (from the shop's own list; carton sizes can be corrected in the app) ---------- */
+function mix(fl,sizes){const o=[];sizes.forEach(s=>fl.forEach((f,i)=>{if(!s[2]||s[2].includes(i))o.push([f+' '+s[0],s[1]])}));return o}
+const each=(names,n)=>names.map(x=>[x,n]);
+const PEP=['Pepsi','Pepsi 0','Mountain Dew','7UP','7UP 0','Mirinda'];
+const COK=['Coca Cola 0','Coca Cola','Sprite Lemon','Sprite Mint','Fanta Orange','Fanta Apple'];
+const FV=['Mango','Royal Mango','Apple','Red Grapes','Guava','Kinnow','Chaunsa','Pomegranate','Pineapple'];
+const CATS=[
+{k:'pepsi',ic:'🥤',c:'#1d4ed8',ur:'پیپسی',en:'Pepsi',p:[...mix(PEP,[['250ml',12],['345ml',12],['500ml',12],['1L',6],['1.5L',6],['2L',6,[0,2,3]],['2.25L',6]]),['Revive Lemonade 300ml',12],['Revive Lychee 300ml',12],['Sting 250ml Bottle',24],['Sting 250ml Can',12],['Sting 300ml',12],['Sting 500ml',12]]},
+{k:'coke',ic:'🥤',c:'#c81e1e',ur:'کوک',en:'Coca Cola',p:[...mix(COK,[['Can 250ml',12],['RB 250ml',24],['350ml',12],['500ml',12],['750ml',6],['1L',6],['1.5L',6],['2L',6,[1,2,3]]]),['Coca Cola 2.25L',6],['Dasani Water 500ml',12],['Dasani Water 1.5L',6]]},
+{k:'next',ic:'🥤',c:'#0f766e',ur:'نیکسٹ کولا',en:'Next Cola',p:[['Next Cola 250ml',12],['Next Cola 345ml',12],['Next Cola 500ml',12],['Next Cola 1L',6],['Next Cola 1.5L',6],['Next Cola 2.2L',4]]},
+{k:'nestle',ic:'🧃',c:'#ea580c',ur:'نیسلے جوس',en:'Nestle juices',p:[['Milo 180ml',12],['Nesfruta Mango 200ml',24],['Nesfruta Apple 200ml',24],['Nesfruta Mango 1L',12],['Nesfruta Apple 1L',12],...each(FV.map(f=>'Fruita Vitals '+f+' 200ml'),24),['Fruita Vitals Kandhar 230ml',24],...each(FV.map(f=>'Fruita Vitals '+f+' 1L'),12),['Fruita Vitals Kandhar 1L',12],['Sparkling Peach',12],['Sparkling Apple',12]]},
+{k:'water',ic:'💧',c:'#0284c7',ur:'پانی، دودھ، چائے',en:'Water, milk, tea',p:[['Nestle Water 350ml',12],['Nestle Water 500ml',12],['Nestle Water 550ml',12],['Nestle Water 1.5L',6],['Nestle Water 5L',2],['Nescafe Classic',30],['Nestle Cereal 25g',1],['Everyday 13g',1],['Nestle Bunyad 26g',1],['Milk Pak 250ml',1]]},
+{k:'choc',ic:'🍫',c:'#7c3f1d',ur:'چاکلیٹ، ٹافی',en:'Chocolate, toffee',p:[['Chic',60],['Aitan Toffee',1],['Hiss Compound Chocolate',24],['Hiss White Chocolate',24],['Nani Cocoa Cereal',24],['Smart Real Milk Chocolate',24],['Dream Caramel Filled',24],['Dream Cherry',24],['Spark',24],['Candyland Jelly Chilli Milli',24],['Candyland Jelly ABC',24],['Candyland Buttons Milk Chocolate',12]]},
+{k:'ptc',ic:'🚬',c:'#92400e',ur:'کیپٹن سگرٹ',en:'Captain cigarettes',p:each(['Gold Leaf Classic 20','Gold Flake by Rothmans 20','Dunhill Lights 20','Dunhill Special 20','Dunhill Switch 20','Capstan by Pall Mall 20','Capstan Elite 20','Capstan Filter 20','Capstan International 20','Capstan Select 20','Benson & Hedges Lights 20','John Player 20'],10)},
+{k:'pmi',ic:'🚬',c:'#991b1b',ur:'مارون سگرٹ',en:'Morven cigarettes',p:each(['Marlboro Red 20','Marlboro Gold 20','Morven Gold 20','Diplomat 20','Red & White KSF 20','Red & White Special 20','Parliament','Morven Classic 20','Crafted by Marlboro','K-2'],10)},
+{k:'local',ic:'🚬',c:'#4d7c0f',ur:'لوکل سگرٹ',en:'Local cigarettes',p:each(['Classic 20','Classic 25','Kisan 20','Kisan 25','Hero 20','Honda 20','Marshal 20','Gold Mark 20','Gold Street 30'],10)},
+{k:'imp',ic:'🚬',c:'#1e3a8a',ur:'امپورٹڈ سگرٹ',en:'Imported cigarettes',p:each(['Benson & Hedges SF','Davidoff Gold','Davidoff One','Marlboro Gold FF ST','Marlboro Gold FF','Dunhill Switch (imp)','Dunhill Blue (imp)','Royals Business','Platinum Blue','Platinum Blue N','Platinum Red N','Milano Blue','Milano Black','Milano White','Milano UM','Milano FR','Milano III','Milano X-Merge','Mond Red','Mond Blue','Mond Flavour','Elegance Blue','Elegance Red','Elegance Black','Captain Black S','Captain Black B','Captain Black R','L&M Red','L&M Blue','Relax Seven','Vess','Pleasure','Pine','Pine Super Slims','Forman Speed'],10)},
+{k:'pouch',ic:'🟢',c:'#047857',ur:'ویلو، زِن',en:'Velo, Zyn',p:each(['Velo Mint 6mg','Velo Mint 10mg','Velo Berry Frost 14mg','Velo Mint 17mg','Zyn Cool Mint 6mg','Zyn Cool Mint 11mg','Zyn Cool Mint 14mg','Zyn Cool Mint 16.5mg'],5)},
+{k:'nas',ic:'🌿',c:'#3f6212',ur:'نسوار، سپاری',en:'Naswar, supari',p:each(['زاہد جان نسوار','555 نسوار','شیر چکر نسوار','بنو نسوار','گوال نسوار','Rasily','Tulsi','Bombay','Lucky'],1)},
+{k:'huqa',ic:'💨',c:'#6d28d9',ur:'شیشہ فلیور',en:'Sheesha flavours',p:[...each(['Tara','Hot','Afzal Pan Raas','Al Fakher','Pasha','Jibiar','Platinum','Lava Molasses Blueberry Paan','Lava Molasses Paan Rasna','Kulfa'],10),...each(['Afzal Flavoured Hookah','Platinum Mint','JBR','Mint Gold','Mint','Happy Mango','Pan Raas','Moscow Night','Paradise Island','Dejavu','Istanbul Nights','Absolute Zero','Plombir','Gum Mint','Blueberry','Two Apples'],1)]},
+{k:'coal',ic:'🔥',c:'#374151',ur:'کوئلہ، شیشہ سامان',en:'Coal, sheesha items',p:[['Coco Sigma',24],['Panda Coco',72],['Coco Max',72],['Gold Coal No.1',20],['Gold Coal No.2',20],['Hanil Al Musk Charcoal',10],['پیپر فائل',1],['Sheesha Pen',1]]},
+{k:'vape',ic:'🔋',c:'#be185d',ur:'ویپ',en:'Vape',p:[['OVNS Mega-X',10],['Justfog C601 Kit',1],['Bazooka 30ml',1],['Kibor Plus',1],...each(['Mango Pineapple','Mango Lichi','Pineapple','Pineapple Passionfruit','Pineapple Pink','Pineapple Peach','Pineapple Lychee','Pineapple Blueberry','Iced Passion Fruit','Guava','Iced Strawberry Watermelon','Iced Strawberry Litchi','Iced Strawberry Kiwi','Honey Peach','Ice Blueberry','Ice Watermelon'].map(x=>'Flavour '+x),1)]},
+{k:'misc',ic:'🧰',c:'#b45309',ur:'لائٹر، سیل، دیگر',en:'Lighters, cells, other',p:[['Concord 139g',12],['Arco',50],['Arco 1250',25],['گراری 64',50],['Arco 601',50],['Arco 801',50],['Arco 701',50],['Arco AH-885',50],['Arco 64',50],['Arco 018',50],['Laser',1],['Toshiba',1],['پاور پلس بڑا',24],['پاور پلس چھوٹا',24],['تاش 3008',12],['GMSA',10],['Magic',50],['RAW KS',1],['RAW KS Tips',1],['SMK Slim',1]]}
+];
+const PRODS=[],BYID={};
+CATS.forEach(c=>c.p.forEach(([name,ppc])=>{const p={id:c.k+':'+name,cat:c,name,ppc0:ppc};PRODS.push(p);BYID[p.id]=p}));
+
+/* ---------- storage (this phone only in the trial) ---------- */
+const mem={};
+function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
+function keep(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{});
+const S={lang:load('md_lang','ur'),view:'home',mode:null,cat:null,day:ymd(new Date()),pend:null};
+const t=k=>T[S.lang][k];
+const ppc=p=>PPC[p.id]||p.ppc0;
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function stockAll(){const m={};TX.forEach(x=>{const s=m[x.p]||(m[x.p]={g:0,s:0});if(x.k==='in')s.g+=x.q;else{s.g-=x.q;s.s+=x.q}});return m}
+function fmt(q,p){const n=ppc(p),neg=q<0;q=Math.abs(q);let s;
+  if(n>1){const c=Math.floor(q/n),r=q%n;s=(c?c+' '+t('carton'):'')+(c&&r?' + ':'')+(r||!c?r+' '+t('piece'):'')}else s=q+' '+t('piece');
+  return (neg?'− ':'')+s}
+function badge(q,p){const n=ppc(p);const txt=n>1?(Math.floor(Math.abs(q)/n)+(Math.abs(q)%n?'+':'')):Math.abs(q);
+  return '<span class="badge num '+(q<0?'neg':q===0?'zero':'')+'">'+(q<0?'−':'')+(q===0?'0':'📦 '+txt)+'</span>'}
+function pic(p){if(PH[p.id])return '<div class="pic"><img alt="" src="'+PH[p.id]+'"></div>';
+  return '<div class="pic" style="background:'+p.cat.c+'"><span class="ini ltr">'+esc(p.name)+'</span></div>'}
+
+/* ---------- screens ---------- */
+const app=document.getElementById('app'),veil=document.getElementById('veil');
+function render(){
+  document.body.className=S.lang;document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ur'?'rtl':'ltr';
+  const v=S.view;let h='';
+  const tone=S.mode==='in'?'in':S.mode==='out'?'out':S.mode==='see'?'see':'';
+  const title=v==='home'?t('app'):v==='day'?t('day'):(S.cat&&v==='prods'?(S.lang==='ur'?S.cat.ur:S.cat.en):t(S.mode));
+  h+='<header class="bar '+tone+'">'+(v==='home'?'':'<button class="back" data-a="back" aria-label="back">'+(S.lang==='ur'?'→':'←')+'</button>')+
+     '<h1 class="u">'+esc(title)+'</h1><button class="lang" data-a="lang">'+(S.lang==='ur'?'EN':'اردو')+'</button></header><main>';
+  if(v==='home')h+=home();else if(v==='cats')h+=cats();else if(v==='prods')h+=prods();else h+=day();
+  app.innerHTML=h+'</main>';window.scrollTo(0,0);
+}
+function home(){
+  const td=ymd(new Date()),a=TX.filter(x=>x.d===td&&x.k==='in').length,b=TX.filter(x=>x.d===td&&x.k==='out').length;
+  const job=(m,ic)=>'<button class="job '+m+'" data-a="go" data-m="'+m+'"><span class="big">'+ic+'</span><span><b class="u">'+t(m)+'</b><small class="u">'+t(m+'S')+'</small></span></button>';
+  return job('in','📥')+job('out','🏪')+job('see','📦')+
+   '<div class="sum"><div><b class="num">'+a+'</b><span class="u">'+t('in')+' · '+t('today')+'</span></div><div class="o"><b class="num">'+b+'</b><span class="u">'+t('out')+' · '+t('today')+'</span></div></div>'+
+   job('day','🧾')+'<p class="note u">'+t('trial')+'</p>';
+}
+function scanBtn(){return (S.mode==='see'?'':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
+  (S.pend?'<div class="link-banner u">'+t('pick')+' <span class="num">'+esc(S.pend)+'</span> <button class="lang" style="background:var(--ink)" data-a="drop">'+t('cancel')+'</button></div>':'')}
+function cats(){
+  return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+c.p.length+'</small></div></button>').join('')+'</div>';
+}
+function prods(){
+  const st=stockAll();
+  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge((st[p.id]||{g:0}).g,p)+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
+}
+function day(){
+  const d=new Date(S.day+'T12:00:00'),isT=S.day===ymd(new Date());
+  const rows=k=>{const l=TX.filter(x=>x.d===S.day&&x.k===k).slice().reverse();
+    return l.length?l.map(x=>{const p=BYID[x.p];if(!p)return '';return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+'</span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
+  return '<div class="daynav"><button data-a="day" data-n="-1" aria-label="previous day">'+(S.lang==='ur'?'→':'←')+'</button><b class="num">'+(isT?'<span class="u">'+t('today')+'</span> · ':'')+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</b><button data-a="day" data-n="1" aria-label="next day" '+(isT?'disabled style="opacity:.3"':'')+'>'+(S.lang==='ur'?'←':'→')+'</button></div>'+
+   '<div class="sec u"><i></i>'+t('in')+'</div>'+rows('in')+'<div class="sec o u"><i></i>'+t('out')+'</div>'+rows('out');
+}
+
+/* ---------- sheets ---------- */
+let Q=null;
+function openSheet(html,tone){veil.innerHTML='<div class="sheet" role="dialog" aria-modal="true" style="--tone:var(--'+(tone||'see')+');--tone-soft:var(--'+(tone||'see')+'-soft)">'+html+'</div>';veil.classList.add('on')}
+function closeSheet(){stopScan();veil.classList.remove('on');veil.innerHTML='';Q=null}
+function head(p,sub){return '<div class="top">'+pic(p)+'<div style="flex:1;min-width:0"><h2 class="ltr">'+esc(p.name)+'</h2>'+(sub?'<p class="u">'+sub+'</p>':'')+'</div><button class="x" data-a="close" aria-label="close">✕</button></div>'}
+function qtySheet(p,mode){
+  Q=Q&&Q.p===p?Q:{p,mode,u:ppc(p)>1?'c':'p',n:''};
+  const n=ppc(p),g=(stockAll()[p.id]||{g:0}).g,num=parseInt(Q.n||'0',10),pcs=Q.u==='c'?num*n:num;
+  let h=head(p,t('godam')+': '+fmt(g,p));
+  if(n>1)h+='<div class="units"><button class="unit" data-a="unit" data-u="c" aria-pressed="'+(Q.u==='c')+'"><span class="big">📦</span><span class="u">'+t('carton')+'</span><small class="num">= '+n+'</small></button><button class="unit" data-a="unit" data-u="p" aria-pressed="'+(Q.u==='p')+'"><span class="big">🔹</span><span class="u">'+t('piece')+'</span><small class="num">= 1</small></button></div>';
+  h+='<div class="qty"><b class="num">'+(Q.n||'0')+'</b><span class="u">'+t(Q.u==='c'?'carton':'piece')+(Q.u==='c'&&num?' <span class="num">= '+pcs+'</span> '+t('piece'):'')+'</span></div>';
+  if(mode==='out'&&pcs>g&&num)h+='<div class="warn u">⚠ '+t('low')+'</div>';
+  h+='<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(d=>'<button data-a="key" data-d="'+d+'">'+d+'</button>').join('')+'<button data-a="key" data-d="c" aria-label="clear">C</button><button data-a="key" data-d="0">0</button><button data-a="key" data-d="b" aria-label="backspace">⌫</button></div>';
+  h+='<button class="go" data-a="save" '+(num?'':'disabled')+'><span>✓</span><span class="u">'+t('save')+'</span></button>';
+  openSheet(h,mode);
+}
+function optSheet(p){
+  const st=stockAll()[p.id]||{g:0,s:0},hasBar=Object.keys(BAR).some(b=>BAR[b]===p.id);
+  openSheet(head(p)+'<div class="two"><div><b class="u">'+fmt(st.g,p)+'</b><span class="u">'+t('godam')+'</span></div><div><b class="u">'+fmt(st.s,p)+'</b><span class="u">'+t('shop')+'</span></div></div>'+
+   '<div class="opts"><button class="opt in" data-a="oq" data-m="in"><span class="big">📥</span><span class="u">'+t('in')+'</span></button><button class="opt out" data-a="oq" data-m="out"><span class="big">🏪</span><span class="u">'+t('out')+'</span></button>'+
+   '<button class="opt" data-a="photo"><span class="big">🖼️</span><span class="u">'+t('photo')+'</span></button><button class="opt" data-a="scanlink"><span class="big">'+(hasBar?'✅':'📷')+'</span><span class="u">'+t(hasBar?'barOk':'bar')+'</span></button></div>'+
+   '<div class="step"><span class="u">'+t('inCar')+'</span><span style="display:flex;align-items:center;gap:8px;direction:ltr"><button data-a="ppc" data-n="-1" aria-label="less">−</button><b class="num">'+ppc(p)+'</b><button data-a="ppc" data-n="1" aria-label="more">+</button></span></div>','see');
+  O=p;
+}
+let O=null,toastT;
+function toast(m,bad){const e=document.getElementById('toast');e.textContent=m;e.className='on u'+(bad?' bad':'');clearTimeout(toastT);toastT=setTimeout(()=>e.className='',2200)}
+
+/* ---------- barcode ---------- */
+let scanFor=null; // {link:product} or null (use current mode)
+function loadZX(){return new Promise((ok,no)=>{if(window.ZXing)return ok();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function readCode(file){
+  if('BarcodeDetector' in window){try{const bmp=await createImageBitmap(file);const r=await new BarcodeDetector().detect(bmp);if(r&&r[0])return r[0].rawValue}catch(e){}}
+  try{await loadZX();const url=URL.createObjectURL(file);try{const r=await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(url);return r.getText()}finally{URL.revokeObjectURL(url)}}catch(e){}
+  return null;
+}
+function gotCode(code){
+  code=String(code).trim();if(!code)return;
+  if(scanFor&&scanFor.link){BAR[code]=scanFor.link.id;keep('md_bar',BAR);const p=scanFor.link;scanFor=null;toast(t('linked'));optSheet(p);return}
+  const p=BYID[BAR[code]];
+  if(p){closeSheet();qtySheet(p,S.mode)}
+  else{S.pend=code;closeSheet();S.view='cats';S.cat=null;render()}
+}
+let camS=null,camT=0,zxR=null;
+function stopScan(){clearTimeout(camT);if(zxR){try{zxR.reset()}catch(e){}zxR=null}if(camS){camS.getTracks().forEach(x=>x.stop());camS=null}}
+async function startScan(){
+  const f=document.getElementById('fScan');
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){f.click();return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false})}catch(e){f.click();return}
+  openSheet('<div class="top"><h2 class="u">'+t('scan')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><div class="cam"><video id="vid" playsinline muted></video><i></i></div><label class="u" for="code">'+t('typeIt')+'</label><div class="field"><input id="code" inputmode="numeric" autocomplete="off"><button data-a="typed" class="u">'+t('ok')+'</button></div>','see');
+  camS=st;const v=document.getElementById('vid');v.srcObject=st;try{await v.play()}catch(e){}
+  const hit=c=>{stopScan();if(navigator.vibrate)navigator.vibrate(80);gotCode(c)};
+  if('BarcodeDetector' in window){const det=new BarcodeDetector();const loop=async()=>{if(camS!==st)return;try{const r=await det.detect(v);if(r&&r[0]){hit(r[0].rawValue);return}}catch(e){}camT=setTimeout(loop,160)};loop()}
+  else{try{await loadZX();if(camS!==st)return;zxR=new ZXing.BrowserMultiFormatReader();zxR.decodeFromStream(st,v,r=>{if(r&&camS===st)hit(r.getText())})}catch(e){}}
+}
+function failSheet(){openSheet('<div class="top"><h2 class="u">'+t('noRead')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><button class="scan" data-a="rescan"><span class="big">📷</span><span class="u">'+t('retry')+'</span></button><label class="u" for="code">'+t('typeIt')+'</label><div class="field"><input id="code" inputmode="numeric" autocomplete="off"><button data-a="typed" class="u">'+t('ok')+'</button></div>','see')}
+document.getElementById('fScan').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast(t('reading'));const c=await readCode(f);if(c)gotCode(c);else failSheet()});
+document.getElementById('fPhoto').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f||!O)return;const p=O,img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const z=200,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);PH[p.id]=c.toDataURL('image/jpeg',.6);keep('md_ph',PH);render();optSheet(p);toast(t('saved'))};
+  img.onerror=()=>URL.revokeObjectURL(url);img.src=url});
+
+/* ---------- actions ---------- */
+const A={
+ lang(){S.lang=S.lang==='ur'?'en':'ur';keep('md_lang',S.lang);render()},
+ go(el){const m=el.dataset.m;if(m==='day'){S.view='day';S.mode=null;S.day=ymd(new Date())}else{S.mode=m;S.view='cats'}render()},
+ back(){if(S.view==='prods'){S.view='cats';S.cat=null}else{S.view='home';S.mode=null;S.pend=null}render()},
+ cat(el){S.cat=CATS[+el.dataset.i];S.view='prods';render()},
+ prod(el){const p=BYID[el.dataset.id];if(S.pend){BAR[S.pend]=p.id;keep('md_bar',BAR);S.pend=null;toast(t('linked'));render();if(S.mode!=='see')qtySheet(p,S.mode);return}
+   if(S.mode==='see')optSheet(p);else qtySheet(p,S.mode)},
+ close(){closeSheet()},
+ unit(el){Q.u=el.dataset.u;qtySheet(Q.p,Q.mode)},
+ key(el){const d=el.dataset.d;if(d==='c')Q.n='';else if(d==='b')Q.n=Q.n.slice(0,-1);else if(Q.n.length<4)Q.n=(Q.n==='0'?'':Q.n)+d;qtySheet(Q.p,Q.mode)},
+ save(){const num=parseInt(Q.n||'0',10);if(!num)return;const p=Q.p,now=new Date();
+   TX.push({i:now.getTime()+'-'+Math.floor(Math.random()*1e4),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:Q.u==='c'?num*ppc(p):num,u:Q.u,n:num});
+   const ok=keep('md_tx',TX);closeSheet();render();toast('✓ '+t('saved'),!ok)},
+ oq(el){const p=O;Q=null;qtySheet(p,el.dataset.m);S.mode='see'},
+ photo(){document.getElementById('fPhoto').click()},
+ scan(){scanFor=null;startScan()},
+ scanlink(){const p=O;scanFor={link:p};startScan()},
+ rescan(){document.getElementById('fScan').click()},
+ typed(){const v=document.getElementById('code').value;if(v.trim()){stopScan();gotCode(v)}},
+ drop(){S.pend=null;render()},
+ ppc(el){const p=O,n=Math.max(1,ppc(p)+(+el.dataset.n));PPC[p.id]=n;keep('md_ppc',PPC);optSheet(p)},
+ day(el){const d=new Date(S.day+'T12:00:00');d.setDate(d.getDate()+(+el.dataset.n));if(ymd(d)>ymd(new Date()))return;S.day=ymd(d);render()},
+ del(el){openSheet('<div class="top"><h2 class="u">'+t('del')+'</h2></div><div class="opts"><button class="opt out" data-a="delok" data-i="'+el.dataset.i+'"><span class="u">'+t('yes')+'</span></button><button class="opt" data-a="close"><span class="u">'+t('no')+'</span></button></div>','out')},
+ delok(el){TX=TX.filter(x=>x.i!==el.dataset.i);keep('md_tx',TX);closeSheet();render()}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&!el.disabled){A[el.dataset.a](el);return}if(e.target===veil)closeSheet()});
+render();
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+</script>
+</body>
+</html>
