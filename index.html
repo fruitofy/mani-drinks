@@ -273,15 +273,15 @@ function prods(){
 function day(){
   const d=new Date(S.day+'T12:00:00'),isT=S.day===ymd(new Date());
   const rows=k=>{const l=TX.filter(x=>x.d===S.day&&x.k===k).slice().reverse();
-    return l.length?l.map(x=>{const p=BYID[x.p];if(!p)return '';return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+(x.a?' · <span class="num">'+money(x.a)+'</span>':'')+(x.s?' · <span class="num">'+money(x.s)+'</span>':'')+'</span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
+    return l.length?l.map(x=>{const p=BYID[x.p];if(!p)return '';return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+(txVal(x)?' · <span class="num">'+money(txVal(x))+'</span>':'')+'</span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
   return '<div class="daynav"><button data-a="day" data-n="-1" aria-label="previous day">'+(S.lang==='ur'?'→':'←')+'</button><b class="num">'+(isT?'<span class="u">'+t('today')+'</span> · ':'')+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</b><button data-a="day" data-n="1" aria-label="next day" '+(isT?'disabled style="opacity:.3"':'')+'>'+(S.lang==='ur'?'←':'→')+'</button></div>'+
-   (function(){const L=TX.filter(x=>x.d===S.day),a=L.reduce((n,x)=>n+(x.k==='in'&&x.a||0),0),sl=L.reduce((n,x)=>n+(x.k==='out'&&x.s||0),0),pf=L.reduce((n,x)=>n+(x.k==='out'&&x.s&&x.c?x.s-x.c:0),0);
-     return '<div class="salebox"><span class="u">'+t('sale')+'</span><b class="num">'+money(sl)+'</b></div><div class="sum"><div><b class="num sm">'+money(a)+'</b><span class="u">'+t('in')+'</span></div><div class="o"><b class="num sm" style="color:var(--'+(pf<0?'bad':'in')+')">'+money(pf)+'</b><span class="u">'+t('profit')+'</span></div></div>'})()+
-   '<div class="sec u"><i></i>'+t('in')+(function(){const a=TX.filter(x=>x.d===S.day&&x.k==='in'&&x.a).reduce((n,x)=>n+x.a,0);return a?' · <span class="num">'+money(a)+'</span>':''})()+'</div>'+rows('in')+'<div class="sec o u"><i></i>'+t('out')+'</div>'+rows('out');
+   (function(){const L=TX.filter(x=>x.d===S.day),a=L.reduce((n,x)=>n+(x.k==='in'?txVal(x):0),0),o=L.reduce((n,x)=>n+(x.k==='out'?txVal(x):0),0);DAYV={a,o};
+     return '<div class="salebox"><span class="u">'+t('sale')+'</span><b class="num">'+money(a-o)+'</b></div><div class="sum"><div><b class="num sm">'+money(a)+'</b><span class="u">'+t('in')+'</span></div><div class="o"><b class="num sm">'+money(o)+'</b><span class="u">'+t('out')+'</span></div></div>'})()+
+   '<div class="sec u"><i></i>'+t('in')+' · <span class="num">'+money(DAYV.a)+'</span></div>'+rows('in')+'<div class="sec o u"><i></i>'+t('out')+' · <span class="num">'+money(DAYV.o)+'</span></div>'+rows('out');
 }
 
 /* ---------- sheets ---------- */
-let Q=null;
+let Q=null,DAYV={a:0,o:0};
 function openSheet(html,tone){veil.innerHTML='<div class="sheet" role="dialog" aria-modal="true" style="--tone:var(--'+(tone||'see')+');--tone-soft:var(--'+(tone||'see')+'-soft)">'+html+'</div>';veil.classList.add('on')}
 function closeSheet(){stopScan();veil.classList.remove('on');veil.innerHTML='';Q=null}
 function head(p,sub){return '<div class="top">'+pic(p)+'<div style="flex:1;min-width:0"><h2 class="ltr">'+esc(p.name)+'</h2>'+(sub?'<p class="u">'+sub+'</p>':'')+'</div><button class="x" data-a="close" aria-label="close">✕</button></div>'}
@@ -290,6 +290,7 @@ const padKey=(cur,d,max)=>d==='c'?'':d==='b'?cur.slice(0,-1):d==='.'?(cur.includ
 const money=n=>'Rs '+(Math.round(n*100)/100).toLocaleString('en');
 function saleVal(p,n){const r=RATE[p.id]||{},z={c:ppc(p),d:ppd(p),p:1};let tot=0;
   for(const k of ['c','d','p']){const q=n[k]||0;if(!q)continue;const u=r[k]!=null?r[k]:r.p!=null?r.p*z[k]:(k==='c'&&r.d!=null)?r.d*n1(p):null;if(u==null)return null;tot+=q*u}return Math.round(tot)}
+function txVal(x){if(x.s!=null)return x.s;const p=BYID[x.p];if(!p)return 0;const v=saleVal(p,(x.n&&typeof x.n==='object')?x.n:{p:x.q});return v==null?0:v}
 const unitCost=p=>{const b=(RATE[p.id]||{}).b;return b?{c:b,d:b/n1(p),p:b/ppc(p)}:null};
 function qPcs(){const p=Q.p,v=k=>parseInt(Q.n[k]||'0',10);return v('c')*ppc(p)+v('d')*ppd(p)+v('p')}
 function qtySheet(p,mode){
@@ -300,7 +301,7 @@ function qtySheet(p,mode){
   if(un.length>1)h+='<div class="units" style="grid-template-columns:repeat('+un.length+',1fr)">'+un.map(([k,ic,n])=>'<button class="unit" data-a="unit" data-u="'+k+'" aria-pressed="'+(Q.u===k)+'"><span class="big">'+ic+'</span><span class="u">'+t(W[k])+'</span><b class="num cnt">'+(Q.n[k]||'0')+'</b><small class="num">× '+n+'</small></button>').join('')+'</div>';
   h+='<div class="sz"><button data-a="setn" data-w="ppc" data-f="q"><span class="u">1 '+t('carton')+' =</span> <b class="num">'+n1(p)+'</b> <span class="u">'+t('box')+'</span> ✎</button><button data-a="setn" data-w="ppd" data-f="q"><span class="u">1 '+t('box')+' =</span> <b class="num">'+ppd(p)+'</b> <span class="u">'+t('piece')+'</span> ✎</button><button data-a="rates" data-f="q">💰 <span class="u">'+t('rate')+'</span> ✎</button></div>';
   h+='<div class="qty"><b class="num">'+(Q.n[Q.u]||'0')+'</b><span class="u">'+t(W[Q.u])+'</span></div>';
-  if(pcs)h+='<div class="tot u">'+t('total')+': '+fmt(pcs,p)+(un.length>1?' <span class="num">= '+pcs+'</span> '+t('piece'):'')+(mode==='in'&&unitCost(p)?' · <span class="num">'+money(pcs*unitCost(p).p)+'</span>':'')+(mode==='out'&&saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0})!=null?' · <span class="num">'+money(saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}))+'</span>':'')+'</div>';
+  if(pcs)h+='<div class="tot u">'+t('total')+': '+fmt(pcs,p)+(un.length>1?' <span class="num">= '+pcs+'</span> '+t('piece'):'')+(saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0})!=null?' · <span class="num">'+money(saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}))+'</span>':'')+'</div>';
   if(mode==='out'&&pcs>g)h+='<div class="warn u">⚠ '+t('low')+'</div>';
   h+=padH('key')+'<button class="go" data-a="save" '+(pcs?'':'disabled')+'><span>✓</span><span class="u">'+t('save')+'</span></button>';
   openSheet(h,mode);
@@ -371,7 +372,7 @@ const A={
  unit(el){Q.u=el.dataset.u;qtySheet(Q.p,Q.mode)},
  key(el){Q.n[Q.u]=padKey(Q.n[Q.u],el.dataset.d);qtySheet(Q.p,Q.mode)},
  save(){const pcs=qPcs();if(!pcs)return;const p=Q.p,now=new Date();
-   const x={i:uid(),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:pcs,n:{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}};if(Q.mode==='in'&&unitCost(p))x.a=Math.round(pcs*unitCost(p).p);if(Q.mode==='out'){const sv=saleVal(p,x.n);if(sv!=null)x.s=sv;if(unitCost(p))x.c=Math.round(pcs*unitCost(p).p)}TX.push(x);
+   const x={i:uid(),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:pcs,n:{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}};if(Q.mode==='in'&&unitCost(p))x.a=Math.round(pcs*unitCost(p).p);{const sv=saleVal(p,x.n);if(sv!=null)x.s=sv}TX.push(x);
    const ok=keep('md_tx',TX);emit('tx',x,x.i);closeSheet();render();toast('✓ '+t('saved'),!ok)},
  setn(el){const f=el.dataset.f==='q';N={p:f?Q.p:O,w:el.dataset.w,n:'',f};numSheet()},
  nkey(el){N.n=padKey(N.n,el.dataset.d,N.w==='rate'?8:4);numSheet()},
