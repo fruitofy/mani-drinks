@@ -33,7 +33,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 .bar h1{margin:0;font-size:22px;font-weight:800;flex:1;min-width:0}
 .bar .back{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.2);font-size:26px;font-weight:800;color:#fff;flex:none}
 .bar .lang{padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:16px;flex:none}
-main{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
+main{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+main .row{margin-top:-6px}
 
 /* home */
 .job{display:flex;align-items:center;gap:16px;padding:18px;border-radius:22px;color:#fff;text-align:start;width:100%;min-height:104px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
@@ -146,14 +147,25 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 .daynav b{font-size:20px;font-weight:800}
 .sec{font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;margin-top:4px}
 .sec i{width:14px;height:14px;border-radius:4px;background:var(--in);display:inline-block} .sec.o i{background:var(--out)}
-.row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:8px;border-inline-start:8px solid var(--in)}
+.list{display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden}
+.lrow{display:flex;align-items:center;gap:10px;padding:6px 10px;width:100%;text-align:start;border-bottom:1px solid var(--paper);min-height:52px}
+.lrow:last-child{border-bottom:0}
+.lrow:active{background:var(--paper)}
+.lrow .pic{width:40px;flex:none;border-radius:10px;font-size:20px}
+.lrow .pic .ini{font-size:8px;padding:2px}
+.lrow .ln{flex:1;min-width:0;font-weight:700;font-size:15px;line-height:1.15;overflow-wrap:anywhere}
+body.ur .lrow .ln{text-align:right}
+.lrow .lq{flex:none;text-align:end;display:flex;flex-direction:column;max-width:48%}
+.lrow .lq b{font-size:15px;font-weight:800;line-height:1.5}
+.lrow .lq small{font-size:12px;color:var(--mute);line-height:1.1}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:5px 8px;border-inline-start:8px solid var(--in)}
 .row.o{border-color:var(--out)}
-.row .pic{width:56px;flex:none;border-radius:12px;font-size:30px}
-.row .pic .ini{font-size:12px}
+.row .pic{width:42px;flex:none;border-radius:10px;font-size:22px}
+.row .pic .ini{font-size:8px;padding:2px}
 .row .mid{flex:1;min-width:0}
-.row .mid b{display:block;font-size:16px;overflow-wrap:anywhere;line-height:1.2}
-.row .mid span{font-size:15px;color:var(--mute)}
-.row .del{width:44px;height:44px;border-radius:12px;background:var(--paper);font-size:20px;flex:none}
+.row .mid b{display:block;font-size:15px;overflow-wrap:anywhere;line-height:1.2}
+.row .mid span{font-size:14px;color:var(--mute)}
+.row .del{width:38px;height:38px;border-radius:12px;background:var(--paper);font-size:20px;flex:none}
 .empty{color:var(--mute);text-align:center;padding:14px;background:var(--card);border-radius:16px}
 .cam{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/3}
 .cam video{width:100%;height:100%;object-fit:cover;display:block}
@@ -173,12 +185,12 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 /* ---------- words ---------- */
 const T={
 ur:{app:'مانی ڈرنکس',in:'مال آیا',inS:'خریداری کا مال گودام میں',out:'دکان کو بھیجا',outS:'گودام سے دکان',see:'سٹاک دیکھیں',seeS:'تصویر دبائیں، مزید آپشن کھلیں گے',day:'آج کا حساب',dayS:'روزانہ کی خریداری اور ترسیل',
-scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',delP:'یہ چیز ہٹا دیں؟',delC:'یہ پوری قسم اور اس کی ساری چیزیں ہٹا دیں؟',holdTip:'ہٹانے کے لیے قسم یا چیز کو دبا کر رکھیں۔',removed:'ہٹا دیا',dIn:'ڈسپلے میں ڈالا',dOut:'ڈسپلے سے نکالا',addP:'نئی چیز شامل کریں',pName:'چیز کا نام',pCat:'قسم',needName:'چیز کا نام لکھیں',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
+scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',allP:'تمام چیزیں، قسم کے حساب سے',delP:'یہ چیز ہٹا دیں؟',delC:'یہ پوری قسم اور اس کی ساری چیزیں ہٹا دیں؟',holdTip:'ہٹانے کے لیے قسم یا چیز کو دبا کر رکھیں۔',removed:'ہٹا دیا',dIn:'ڈسپلے میں ڈالا',dOut:'ڈسپلے سے نکالا',addP:'نئی چیز شامل کریں',pName:'چیز کا نام',pCat:'قسم',needName:'چیز کا نام لکھیں',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
 saved:'محفوظ ہو گیا',pick:'یہ بارکوڈ نیا ہے۔ نیچے سے اس کی چیز چنیں۔',linked:'بارکوڈ جڑ گیا',noRead:'بارکوڈ نہیں پڑھا گیا۔ قریب سے صاف تصویر لیں۔',retry:'دوبارہ تصویر لیں',typeIt:'یا نمبر لکھیں',ok:'ٹھیک',
 low:'گودام میں اتنا مال نہیں ہے',entries:'اندراج',none:'کوئی اندراج نہیں',del:'یہ اندراج ہٹائیں؟',yes:'ہاں، ہٹائیں',no:'نہیں',today:'آج',
 trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں',conn:'فون آپس میں جوڑیں',code:'دکان کا کوڈ',codeH:'پہلا فون جو کوڈ رکھے، وہی کوڈ ہر فون میں ڈالیں (کم از کم 4 ہندسے)۔',badCode:'کوڈ غلط ہے',noNet:'انٹرنیٹ نہیں ہے',joined:'فون جڑ گیا',synced:'سب کچھ محفوظ ہے',pending:'بھیجنا باقی ہے',syncNow:'ابھی بھیجیں',solo:'یہ فون ابھی جڑا نہیں۔ اندراج صرف اسی فون میں ہیں۔'},
 en:{app:'Mani Drinks',in:'Stock In',inS:'Purchased goods into godam',out:'Sent to Shop',outS:'Godam to shop',see:'See Stock',seeS:'Tap a picture for more options',day:'Today',dayS:'Daily purchase and transfer record',
-scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',delP:'Remove this product?',delC:'Remove this whole category and all its products?',holdTip:'Press and hold a category or product to remove it.',removed:'Removed',dIn:'Put on display',dOut:'Taken off display',addP:'Add a new product',pName:'Product name',pCat:'Category',needName:'Enter the product name',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
+scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',allP:'All products by category',delP:'Remove this product?',delC:'Remove this whole category and all its products?',holdTip:'Press and hold a category or product to remove it.',removed:'Removed',dIn:'Put on display',dOut:'Taken off display',addP:'Add a new product',pName:'Product name',pCat:'Category',needName:'Enter the product name',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
 saved:'Saved',pick:'New barcode. Pick its product below.',linked:'Barcode linked',noRead:'Could not read the barcode. Take a closer, clear photo.',retry:'Take photo again',typeIt:'Or type the number',ok:'OK',
 low:'Not enough stock in godam',entries:'entries',none:'No entries',del:'Remove this entry?',yes:'Yes, remove',no:'No',today:'Today',
 trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode',conn:'Connect the phones',code:'Shop code',codeH:'The first phone sets the code. Enter the same code on every phone (at least 4 characters).',badCode:'Wrong code',noNet:'No internet',joined:'Phone connected',synced:'Everything is saved',pending:'waiting to upload',syncNow:'Upload now',solo:'This phone is not connected yet. Entries are on this phone only.'}
@@ -301,9 +313,14 @@ function ideasV(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   h+=L.length?L.map(x=>{const d=new Date(x.t);return '<div class="idea"><small class="num">'+esc(x.name||'')+' · '+d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</small><p class="u">'+esc(x.text)+'</p>'+IDR.filter(r=>r.i===x.i).sort((a,b)=>a.t-b.t).map(r=>'<div class="rep u"><b>'+t('reply')+':</b> '+esc(r.text)+'</div>').join('')+'</div>'}).join(''):'<div class="empty u">'+t('none')+'</div>';
   return h}
 function micUI(){const b=document.getElementById('mic');if(b){b.style.background=REC?'var(--bad)':'var(--out)';b.lastElementChild.textContent=t(REC?'listening':'speak')}}
-function scanBtn(){return (S.mode==='see'?'<div class="seg"><button data-a="tab" data-t="g" aria-pressed="'+(S.tab!=='d')+'"><span class="u">🏬 '+t('godam')+'</span><b class="num">'+money(godamAt(ymd(new Date())).cv)+'</b></button><button data-a="tab" data-t="d" aria-pressed="'+(S.tab==='d')+'"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></button></div>'+'<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button><p class="note u" style="margin:0">'+t('holdTip')+'</p>':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
+function scanBtn(){return (S.mode==='see'?'<div class="seg"><button data-a="tab" data-t="g" aria-pressed="'+(S.tab!=='d')+'"><span class="u">🏬 '+t('godam')+'</span><b class="num">'+money(godamAt(ymd(new Date())).cv)+'</b></button><button data-a="tab" data-t="d" aria-pressed="'+(S.tab==='d')+'"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></button></div>'+(!S.browse?'':'<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button><p class="note u" style="margin:0">'+t('holdTip')+'</p>'):'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
   (S.pend?'<div class="link-banner u">'+t('pick')+' <span class="num">'+esc(S.pend)+'</span> <button class="lang" style="background:var(--ink)" data-a="drop">'+t('cancel')+'</button></div>':'')}
+function seeList(){const d=S.tab==='d',m=d?dispAll():(function(){const st=stockAll(),o={};Object.keys(st).forEach(k=>o[k]=st[k].g);return o})();
+  const R=PRODS.filter(p=>!gone(p)&&m[p.id]).sort(byName);
+  return scanBtn()+(R.length?'<div class="list">'+R.map(p=>{const q=m[p.id],c=unitCost(p),v=d?sval(q,p):(c&&q>0?q*c.p:0);return '<button class="lrow" data-a="prod" data-id="'+esc(p.id)+'">'+pic(p)+'<span class="ln ltr">'+esc(p.name)+'</span><span class="lq"><b class="u"'+(q<0?' style="color:var(--bad)"':'')+'>'+fmt(q,p)+'</b><small class="num">'+(v?money(Math.round(v)):'')+'</small></span></button>'}).join('')+'</div>':'<div class="empty u">'+t('none')+'</div>')+
+   '<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button><button class="scan" style="background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)" data-a="browse"><span class="big">📂</span><span class="u">'+t('allP')+'</span></button>'}
 function cats(){
+  if(S.mode==='see'&&!S.browse)return seeList();
   return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>HID['cat:'+c.k]?'':'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+PRODS.filter(p=>p.cat===c&&!gone(p)).length+'</small></div></button>').join('')+'</div>';
 }
 function prods(){
@@ -430,8 +447,8 @@ document.getElementById('fPhoto').addEventListener('change',e=>{const f=e.target
 /* ---------- actions ---------- */
 const A={
  lang(){S.lang=S.lang==='ur'?'en':'ur';keep('md_lang',S.lang);render()},
- go(el){const m=el.dataset.m;if(m==='ideas'){S.view='ideas';S.mode=null}else if(m==='day'){S.view='day';S.mode=null;S.day=ymd(new Date())}else{S.mode=m;S.view='cats'}render()},
- back(){if(S.view==='prods'){S.view='cats';S.cat=null}else{S.view='home';S.mode=null;S.pend=null}render()},
+ go(el){const m=el.dataset.m;if(m==='ideas'){S.view='ideas';S.mode=null}else if(m==='day'){S.view='day';S.mode=null;S.day=ymd(new Date())}else{S.mode=m;S.view='cats';S.browse=false}render()},
+ back(){if(S.view==='prods'){S.view='cats';S.cat=null}else if(S.view==='cats'&&S.mode==='see'&&S.browse){S.browse=false}else{S.view='home';S.mode=null;S.pend=null}render()},
  cat(el){S.cat=CATS[+el.dataset.i];S.view='prods';render()},
  prod(el){const p=BYID[el.dataset.id];if(S.pend){BAR[S.pend]=p.id;keep('md_bar',BAR);emit('bar',{c:S.pend,p:p.id});S.pend=null;toast(t('linked'));render();if(S.mode!=='see')qtySheet(p,S.mode);return}
    if(S.mode==='see'){if(S.tab==='d')dispSheet(p);else optSheet(p)}else qtySheet(p,S.mode)},
@@ -439,6 +456,7 @@ const A={
  dsheet(){dispSheet(O)},
  close(){closeSheet()},
  saled(){saleSheet()},
+ browse(){S.browse=true;render()},
  gsheet(){godamSheet()},
  hideok(el){const k=el.dataset.k;HID[k]=1;keep('md_hid',HID);emit('hide',{p:k,n:1});closeSheet();if(k.indexOf('cat:')===0){S.view='cats';S.cat=null}render(true);toast('✓ '+t('removed'))},
  addp(){openSheet('<div class="top"><h2 class="u">➕ '+t('addP')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><label class="u" for="pcat">'+t('pCat')+'</label><select id="pcat" class="u">'+CATS.map(c=>'<option value="'+c.k+'"'+(S.cat===c?' selected':'')+'>'+c.ic+' '+(S.lang==='ur'?c.ur:c.en)+'</option>').join('')+'</select><label class="u" for="pname">'+t('pName')+'</label><div class="field"><input id="pname" autocomplete="off" style="direction:inherit;font-size:20px"></div><button class="go" data-a="addpok"><span>✓</span><span class="u">'+t('save')+'</span></button>','see')},
