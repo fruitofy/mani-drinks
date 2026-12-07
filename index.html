@@ -209,6 +209,7 @@ const mem={};
 function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function keep(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
 let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]),DISP=load('md_disp',{}),CUST=load('md_cust',[]);
+const byName=(a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'});
 function addProd(c){if(!c||!c.id||BYID[c.id])return false;const cat=CATS.find(x=>x.k===c.k)||CATS[CATS.length-1];const p={id:c.id,cat,name:c.name,ppc0:1};PRODS.push(p);BYID[p.id]=p;return true}
 CUST.forEach(addProd);
 let OUT=load('md_out',[]),SEQ=load('md_seq',0),CODE=load('md_code',''),DEL=load('md_del',{});
@@ -297,7 +298,7 @@ function cats(){
 }
 function prods(){
   const st=stockAll();
-  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge((st[p.id]||{g:0}).g,p)+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
+  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat).sort(byName).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge((st[p.id]||{g:0}).g,p)+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
 }
 function day(){
   const d=new Date(S.day+'T12:00:00'),isT=S.day===ymd(new Date());
@@ -325,7 +326,7 @@ function stockVal(q,p){if(q<=0)return 0;const C=ppc(p),D=ppd(p),n={c:0,d:0,p:0};
 function godamAt(day,before){const m={};TX.forEach(x=>{if(before?x.d<day:x.d<=day)m[x.p]=(m[x.p]||0)+(x.k==='in'?x.q:-x.q)});let sv=0,cv=0;
   Object.keys(m).forEach(id=>{const p=BYID[id],q=m[id];if(!p||q<=0)return;sv+=stockVal(q,p)||0;const c=unitCost(p);if(c)cv+=q*c.p});return {sv:Math.round(sv),cv:Math.round(cv)}}
 function saleRows(day){const m={};TX.filter(x=>x.d===day&&x.k==='out').forEach(x=>{const r=m[x.p]||(m[x.p]={q:0,v:0});r.q+=x.q;r.v+=txVal(x)});
-  return Object.keys(m).map(id=>{const p=BYID[id],r=m[id];if(!p)return null;const c=unitCost(p);return {p,q:r.q,v:r.v,c:c?Math.round(r.q*c.p):null}}).filter(r=>r&&(r.q||r.v)).sort((a,b)=>b.v-a.v)}
+  return Object.keys(m).map(id=>{const p=BYID[id],r=m[id];if(!p)return null;const c=unitCost(p);return {p,q:r.q,v:r.v,c:c?Math.round(r.q*c.p):null}}).filter(r=>r&&(r.q||r.v)).sort((a,b)=>byName(a.p,b.p))}
 function dispTotal(){let v=0;Object.keys(DISP).forEach(id=>{const p=BYID[id];if(p)v+=stockVal(DISP[id],p)||0});return Math.round(v)}
 function saleSheet(){const R=saleRows(S.day),v=R.reduce((n,r)=>n+r.v,0),K=R.filter(r=>r.c!=null),c=K.reduce((n,r)=>n+r.c,0),pf=K.reduce((n,r)=>n+r.v-r.c,0),miss=R.length>K.length;
   let h='<div class="top"><h2 class="u">'+t('saleD')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div>';
