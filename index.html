@@ -81,6 +81,7 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media(min-width:460px){.grid.p{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .tile{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;text-align:center;box-shadow:0 3px 0 var(--line);position:relative;min-width:0}
+.tile{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 .pic{aspect-ratio:1/1;width:100%;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;overflow:hidden}
 .cat .pic{aspect-ratio:4/3;font-size:72px}
@@ -172,12 +173,12 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 /* ---------- words ---------- */
 const T={
 ur:{app:'مانی ڈرنکس',in:'مال آیا',inS:'خریداری کا مال گودام میں',out:'دکان کو بھیجا',outS:'گودام سے دکان',see:'سٹاک دیکھیں',seeS:'تصویر دبائیں، مزید آپشن کھلیں گے',day:'آج کا حساب',dayS:'روزانہ کی خریداری اور ترسیل',
-scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',dIn:'ڈسپلے میں ڈالا',dOut:'ڈسپلے سے نکالا',addP:'نئی چیز شامل کریں',pName:'چیز کا نام',pCat:'قسم',needName:'چیز کا نام لکھیں',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
+scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',delP:'یہ چیز ہٹا دیں؟',delC:'یہ پوری قسم اور اس کی ساری چیزیں ہٹا دیں؟',holdTip:'ہٹانے کے لیے قسم یا چیز کو دبا کر رکھیں۔',removed:'ہٹا دیا',dIn:'ڈسپلے میں ڈالا',dOut:'ڈسپلے سے نکالا',addP:'نئی چیز شامل کریں',pName:'چیز کا نام',pCat:'قسم',needName:'چیز کا نام لکھیں',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
 saved:'محفوظ ہو گیا',pick:'یہ بارکوڈ نیا ہے۔ نیچے سے اس کی چیز چنیں۔',linked:'بارکوڈ جڑ گیا',noRead:'بارکوڈ نہیں پڑھا گیا۔ قریب سے صاف تصویر لیں۔',retry:'دوبارہ تصویر لیں',typeIt:'یا نمبر لکھیں',ok:'ٹھیک',
 low:'گودام میں اتنا مال نہیں ہے',entries:'اندراج',none:'کوئی اندراج نہیں',del:'یہ اندراج ہٹائیں؟',yes:'ہاں، ہٹائیں',no:'نہیں',today:'آج',
 trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں',conn:'فون آپس میں جوڑیں',code:'دکان کا کوڈ',codeH:'پہلا فون جو کوڈ رکھے، وہی کوڈ ہر فون میں ڈالیں (کم از کم 4 ہندسے)۔',badCode:'کوڈ غلط ہے',noNet:'انٹرنیٹ نہیں ہے',joined:'فون جڑ گیا',synced:'سب کچھ محفوظ ہے',pending:'بھیجنا باقی ہے',syncNow:'ابھی بھیجیں',solo:'یہ فون ابھی جڑا نہیں۔ اندراج صرف اسی فون میں ہیں۔'},
 en:{app:'Mani Drinks',in:'Stock In',inS:'Purchased goods into godam',out:'Sent to Shop',outS:'Godam to shop',see:'See Stock',seeS:'Tap a picture for more options',day:'Today',dayS:'Daily purchase and transfer record',
-scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',dIn:'Put on display',dOut:'Taken off display',addP:'Add a new product',pName:'Product name',pCat:'Category',needName:'Enter the product name',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
+scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',delP:'Remove this product?',delC:'Remove this whole category and all its products?',holdTip:'Press and hold a category or product to remove it.',removed:'Removed',dIn:'Put on display',dOut:'Taken off display',addP:'Add a new product',pName:'Product name',pCat:'Category',needName:'Enter the product name',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
 saved:'Saved',pick:'New barcode. Pick its product below.',linked:'Barcode linked',noRead:'Could not read the barcode. Take a closer, clear photo.',retry:'Take photo again',typeIt:'Or type the number',ok:'OK',
 low:'Not enough stock in godam',entries:'entries',none:'No entries',del:'Remove this entry?',yes:'Yes, remove',no:'No',today:'Today',
 trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode',conn:'Connect the phones',code:'Shop code',codeH:'The first phone sets the code. Enter the same code on every phone (at least 4 characters).',badCode:'Wrong code',noNet:'No internet',joined:'Phone connected',synced:'Everything is saved',pending:'waiting to upload',syncNow:'Upload now',solo:'This phone is not connected yet. Entries are on this phone only.'}
@@ -214,7 +215,8 @@ CATS.forEach(c=>c.p.forEach(([name,ppc])=>{const p={id:c.k+':'+name,cat:c,name,p
 const mem={};
 function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function keep(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]),DISP=load('md_disp',{}),CUST=load('md_cust',[]),DTX=load('md_dtx',[]);
+let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]),DISP=load('md_disp',{}),CUST=load('md_cust',[]),DTX=load('md_dtx',[]),HID=load('md_hid',{});
+const gone=p=>!p||!!(HID[p.id]||HID['cat:'+p.cat.k]);
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'});
 function addProd(c){if(!c||!c.id||BYID[c.id])return false;const cat=CATS.find(x=>x.k===c.k)||CATS[CATS.length-1];const p={id:c.id,cat,name:c.name,ppc0:1};PRODS.push(p);BYID[p.id]=p;return true}
 CUST.forEach(addProd);
@@ -222,7 +224,7 @@ let OUT=load('md_out',[]),SEQ=load('md_seq',0),CODE=load('md_code',''),DEL=load(
 const SB='https://ytqwaniyrwippvaoldjg.supabase.co',KEY='sb_publishable_goUM701a3rJoAwaIu7aPDg_M7A73Lc1';
 const uid=()=>Date.now()+'-'+Math.floor(Math.random()*1e6);
 function emit(e,v,i){OUT.push({i:i||uid(),e,v});keep('md_out',OUT);dot();sync()}
-function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ppd',PPD);keep('md_rate',RATE);keep('md_disp',DISP);keep('md_cust',CUST);keep('md_dtx',DTX);keep('md_ideas',IDEAS);keep('md_idr',IDR);keep('md_ph',PH);keep('md_del',DEL)}
+function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ppd',PPD);keep('md_rate',RATE);keep('md_disp',DISP);keep('md_cust',CUST);keep('md_dtx',DTX);keep('md_hid',HID);keep('md_ideas',IDEAS);keep('md_idr',IDR);keep('md_ph',PH);keep('md_del',DEL)}
 function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
   case 'tx':if(DEL[v.i]||TX.some(x=>x.i===v.i))return false;TX.push(v);return true;
   case 'del':if(DEL[v])return false;DEL[v]=1;TX=TX.filter(x=>x.i!==v);return true;
@@ -234,6 +236,7 @@ function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
   case 'disp':if(DISP[v.p]===v.n)return false;DISP[v.p]=v.n;return true;
   case 'prod':if(!addProd(v))return false;CUST.push(v);return true;
   case 'dtx':if(!v.i||DTX.some(x=>x.i===v.i))return false;DTX.push(v);return true;
+  case 'hide':if(HID[v.p]===v.n)return false;HID[v.p]=v.n;return true;
   case 'ppd':if(PPD[v.p]===v.n)return false;PPD[v.p]=v.n;return true;
   case 'ph':if(PH[v.p]===v.d)return false;PH[v.p]=v.d;return true}return false}
 async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -254,7 +257,7 @@ async function sync(){
   dot();
 }
 function dot(){const e=document.getElementById('st');if(!e)return;e.textContent=!CODE?'🔗':OUT.length?'⏳ '+OUT.length:syncErr?'📴':'✓';e.style.background=!CODE?'#e0b100':OUT.length||syncErr?'rgba(255,255,255,.18)':'#178a4c'}
-function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));CUST.forEach(c=>OUT.push({i:uid(),e:'prod',v:c}));DTX.forEach(x=>OUT.push({i:x.i,e:'dtx',v:x}));Object.keys(DISP).forEach(p=>OUT.push({i:uid(),e:'disp',v:{p,n:DISP[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
+function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));CUST.forEach(c=>OUT.push({i:uid(),e:'prod',v:c}));DTX.forEach(x=>OUT.push({i:x.i,e:'dtx',v:x}));Object.keys(HID).forEach(p=>OUT.push({i:uid(),e:'hide',v:{p,n:HID[p]}}));Object.keys(DISP).forEach(p=>OUT.push({i:uid(),e:'disp',v:{p,n:DISP[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
 const S={lang:load('md_lang','ur'),view:'home',mode:null,cat:null,day:ymd(new Date()),pend:null};
 const t=k=>T[S.lang][k];
 const n1=p=>PPC[p.id]||p.ppc0,ppd=p=>PPD[p.id]||1,ppc=p=>n1(p)*ppd(p);
@@ -298,21 +301,21 @@ function ideasV(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   h+=L.length?L.map(x=>{const d=new Date(x.t);return '<div class="idea"><small class="num">'+esc(x.name||'')+' · '+d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</small><p class="u">'+esc(x.text)+'</p>'+IDR.filter(r=>r.i===x.i).sort((a,b)=>a.t-b.t).map(r=>'<div class="rep u"><b>'+t('reply')+':</b> '+esc(r.text)+'</div>').join('')+'</div>'}).join(''):'<div class="empty u">'+t('none')+'</div>';
   return h}
 function micUI(){const b=document.getElementById('mic');if(b){b.style.background=REC?'var(--bad)':'var(--out)';b.lastElementChild.textContent=t(REC?'listening':'speak')}}
-function scanBtn(){return (S.mode==='see'?'<div class="seg"><button data-a="tab" data-t="g" aria-pressed="'+(S.tab!=='d')+'"><span class="u">🏬 '+t('godam')+'</span><b class="num">'+money(godamAt(ymd(new Date())).cv)+'</b></button><button data-a="tab" data-t="d" aria-pressed="'+(S.tab==='d')+'"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></button></div>'+'<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button>':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
+function scanBtn(){return (S.mode==='see'?'<div class="seg"><button data-a="tab" data-t="g" aria-pressed="'+(S.tab!=='d')+'"><span class="u">🏬 '+t('godam')+'</span><b class="num">'+money(godamAt(ymd(new Date())).cv)+'</b></button><button data-a="tab" data-t="d" aria-pressed="'+(S.tab==='d')+'"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></button></div>'+'<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button><p class="note u" style="margin:0">'+t('holdTip')+'</p>':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
   (S.pend?'<div class="link-banner u">'+t('pick')+' <span class="num">'+esc(S.pend)+'</span> <button class="lang" style="background:var(--ink)" data-a="drop">'+t('cancel')+'</button></div>':'')}
 function cats(){
-  return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+PRODS.filter(p=>p.cat===c).length+'</small></div></button>').join('')+'</div>';
+  return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>HID['cat:'+c.k]?'':'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+PRODS.filter(p=>p.cat===c&&!gone(p)).length+'</small></div></button>').join('')+'</div>';
 }
 function prods(){
   const st=stockAll(),DA=dispAll();
-  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat).sort(byName).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge(S.mode==='see'&&S.tab==='d'?(DA[p.id]||0):(st[p.id]||{g:0}).g,p)+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
+  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat&&!gone(p)).sort(byName).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge(S.mode==='see'&&S.tab==='d'?(DA[p.id]||0):(st[p.id]||{g:0}).g,p)+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
 }
 function day(){
   const d=new Date(S.day+'T12:00:00'),isT=S.day===ymd(new Date());
   const rows=k=>{const l=TX.filter(x=>x.d===S.day&&x.k===k).slice().reverse();
-    return l.length?l.map(x=>{const p=BYID[x.p];if(!p)return '';const v=k==='in'?costVal(x):txVal(x);return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+' · <span class="num">'+(v?money(v):'Rs –')+'</span></span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
+    return l.length?l.map(x=>{const p=BYID[x.p];if(gone(p))return '';const v=k==='in'?costVal(x):txVal(x);return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+' · <span class="num">'+(v?money(v):'Rs –')+'</span></span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
   return '<div class="daynav"><button data-a="day" data-n="-1" aria-label="previous day">'+(S.lang==='ur'?'→':'←')+'</button><b class="num">'+(isT?'<span class="u">'+t('today')+'</span> · ':'')+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</b><button data-a="day" data-n="1" aria-label="next day" '+(isT?'disabled style="opacity:.3"':'')+'>'+(S.lang==='ur'?'←':'→')+'</button></div>'+
-   (function(){const L=TX.filter(x=>x.d===S.day),o=L.reduce((n,x)=>n+(x.k==='out'?txVal(x):0),0),b=L.reduce((n,x)=>n+(x.k==='in'?costVal(x):0),0),R=saleRows(S.day),pf=R.reduce((n,r)=>n+(r.c!=null?r.v-r.c:0),0);DAYV={o,b};
+   (function(){const L=TX.filter(x=>x.d===S.day&&!gone(BYID[x.p])),o=L.reduce((n,x)=>n+(x.k==='out'?txVal(x):0),0),b=L.reduce((n,x)=>n+(x.k==='in'?costVal(x):0),0),R=saleRows(S.day),pf=R.reduce((n,r)=>n+(r.c!=null?r.v-r.c:0),0);DAYV={o,b};
      const G=godamAt(S.day);
      return '<div class="gbox"><span class="u">🏬 '+t('gTotal')+'</span><b class="num">'+money(G.cv)+'</b><small class="u">'+t('atSell')+' <span class="num">'+money(G.sv)+'</span></small></div><button class="salebox" data-a="saled"><span class="u">'+t('sale')+' ›</span><b class="num">'+money(o)+'</b></button><div class="sum"><div><b class="num sm">'+money(b)+'</b><span class="u">'+t('purch')+'</span></div><div class="o"><b class="num sm" style="color:var(--'+(pf<0?'bad':'in')+')">'+money(pf)+'</b><span class="u">'+t('profit')+'</span></div></div><div class="dbox"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></div>'})()+
    '<div class="sec u"><i></i>'+t('purch')+' · <span class="num">'+money(DAYV.b)+'</span></div>'+rows('in')+'<div class="sec o u"><i></i>'+t('out')+' = '+t('sale')+' · <span class="num">'+money(DAYV.o)+'</span></div>'+rows('out');
@@ -331,13 +334,13 @@ function saleVal(p,n){const r=RATE[p.id]||{},z={c:ppc(p),d:ppd(p),p:1};let tot=0
 function txVal(x){if(x.s!=null)return x.s;const p=BYID[x.p];if(!p)return 0;const v=saleVal(p,(x.n&&typeof x.n==='object')?x.n:{p:x.q});return v==null?0:v}
 function stockVal(q,p){if(q<=0)return 0;const C=ppc(p),D=ppd(p),n={c:0,d:0,p:0};if(n1(p)>1){n.c=Math.floor(q/C);q%=C}if(D>1){n.d=Math.floor(q/D);q%=D}n.p=q;return saleVal(p,n)}
 function godamAt(day,before){const m={};TX.forEach(x=>{if(before?x.d<day:x.d<=day)m[x.p]=(m[x.p]||0)+(x.k==='in'?x.q:-x.q)});let sv=0,cv=0;
-  Object.keys(m).forEach(id=>{const p=BYID[id],q=m[id];if(!p||q<=0)return;sv+=stockVal(q,p)||0;const c=unitCost(p);if(c)cv+=q*c.p});return {sv:Math.round(sv),cv:Math.round(cv)}}
+  Object.keys(m).forEach(id=>{const p=BYID[id],q=m[id];if(gone(p)||q<=0)return;sv+=stockVal(q,p)||0;const c=unitCost(p);if(c)cv+=q*c.p});return {sv:Math.round(sv),cv:Math.round(cv)}}
 function saleRows(day){const m={};TX.filter(x=>x.d===day&&x.k==='out').forEach(x=>{const r=m[x.p]||(m[x.p]={q:0,v:0});r.q+=x.q;r.v+=txVal(x)});
-  return Object.keys(m).map(id=>{const p=BYID[id],r=m[id];if(!p)return null;const c=unitCost(p);return {p,q:r.q,v:r.v,c:c?Math.round(r.q*c.p):null}}).filter(r=>r&&(r.q||r.v)).sort((a,b)=>byName(a.p,b.p))}
+  return Object.keys(m).map(id=>{const p=BYID[id],r=m[id];if(gone(p))return null;const c=unitCost(p);return {p,q:r.q,v:r.v,c:c?Math.round(r.q*c.p):null}}).filter(r=>r&&(r.q||r.v)).sort((a,b)=>byName(a.p,b.p))}
 function dispAll(){const m={};Object.keys(DISP).forEach(id=>m[id]=DISP[id]);DTX.forEach(x=>m[x.p]=(m[x.p]||0)+x.q);return m}
 const dispQty=p=>dispAll()[p.id]||0;
 const sval=(q,p)=>q<0?-(stockVal(-q,p)||0):(stockVal(q,p)||0);
-function dispTotal(){const m=dispAll();let v=0;Object.keys(m).forEach(id=>{const p=BYID[id];if(p)v+=sval(m[id],p)});return Math.round(v)}
+function dispTotal(){const m=dispAll();let v=0;Object.keys(m).forEach(id=>{const p=BYID[id];if(!gone(p))v+=sval(m[id],p)});return Math.round(v)}
 function dispSheet(p){const q=dispQty(p);O=p;
   openSheet(head(p,t('disp'))+'<div class="dbox"><span class="u">'+fmt(q,p)+'</span><b class="num">'+money(sval(q,p))+'</b></div><div class="opts"><button class="opt in" data-a="oq" data-m="din"><span class="big">➕</span><span class="u">'+t('dIn')+'</span></button><button class="opt out" data-a="oq" data-m="dout"><span class="big">➖</span><span class="u">'+t('dOut')+'</span></button></div>','see')}
 function saleSheet(){const R=saleRows(S.day),v=R.reduce((n,r)=>n+r.v,0),K=R.filter(r=>r.c!=null),c=K.reduce((n,r)=>n+r.c,0),pf=K.reduce((n,r)=>n+r.v-r.c,0),miss=R.length>K.length;
@@ -431,6 +434,7 @@ const A={
  dsheet(){dispSheet(O)},
  close(){closeSheet()},
  saled(){saleSheet()},
+ hideok(el){const k=el.dataset.k;HID[k]=1;keep('md_hid',HID);emit('hide',{p:k,n:1});closeSheet();if(k.indexOf('cat:')===0){S.view='cats';S.cat=null}render(true);toast('✓ '+t('removed'))},
  addp(){openSheet('<div class="top"><h2 class="u">➕ '+t('addP')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><label class="u" for="pcat">'+t('pCat')+'</label><select id="pcat" class="u">'+CATS.map(c=>'<option value="'+c.k+'"'+(S.cat===c?' selected':'')+'>'+c.ic+' '+(S.lang==='ur'?c.ur:c.en)+'</option>').join('')+'</select><label class="u" for="pname">'+t('pName')+'</label><div class="field"><input id="pname" autocomplete="off" style="direction:inherit;font-size:20px"></div><button class="go" data-a="addpok"><span>✓</span><span class="u">'+t('save')+'</span></button>','see')},
  addpok(){const name=(document.getElementById('pname').value||'').trim(),k=document.getElementById('pcat').value;if(!name){toast(t('needName'),true);return}
    const c={id:'x:'+uid(),k,name};addProd(c);CUST.push(c);keep('md_cust',CUST);emit('prod',c);S.cat=CATS.find(x=>x.k===k);S.view='prods';render();optSheet(BYID[c.id]);toast('✓ '+t('saved'))},
@@ -473,8 +477,16 @@ const A={
  async syncnow(){closeSheet();await sync();toast(OUT.length?t('noNet'):'✓ '+t('synced'),!!OUT.length)},
  delok(el){const id=el.dataset.i;TX=TX.filter(x=>x.i!==id);DEL[id]=1;keep('md_del',DEL);keep('md_tx',TX);emit('del',id);closeSheet();render()}
 };
+let LPt=0,LP=false,LPx=0,LPy=0;
+function askHide(el){let name,key,isC=el.dataset.a==='cat';if(isC){const c=CATS[+el.dataset.i];key='cat:'+c.k;name=S.lang==='ur'?c.ur:c.en}else{const p=BYID[el.dataset.id];key=p.id;name=p.name}
+  if(navigator.vibrate)navigator.vibrate(40);
+  openSheet('<div class="top"><h2 class="u">🗑️ '+t(isC?'delC':'delP')+'</h2></div><div class="tot" style="font-size:20px">'+esc(name)+'</div><div class="opts"><button class="opt out" data-a="hideok" data-k="'+esc(key)+'"><span class="u">'+t('yes')+'</span></button><button class="opt" data-a="close"><span class="u">'+t('no')+'</span></button></div>','out')}
+document.addEventListener('pointerdown',e=>{clearTimeout(LPt);LP=false;if(S.mode!=='see')return;const el=e.target.closest('.tile[data-a]');if(!el)return;LPx=e.clientX;LPy=e.clientY;LPt=setTimeout(()=>{LP=true;askHide(el)},650)});
+['pointerup','pointercancel','pointerleave'].forEach(n=>document.addEventListener(n,()=>clearTimeout(LPt)));
+document.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-LPx)+Math.abs(e.clientY-LPy)>12)clearTimeout(LPt)});
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
 document.addEventListener('input',e=>{if(e.target.id==='idea')S.draft=e.target.value;else if(e.target.id==='iname')keep('md_name',e.target.value)});
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&!el.disabled){A[el.dataset.a](el);return}if(e.target===veil)closeSheet()});
+document.addEventListener('click',e=>{if(LP){LP=false;return}const el=e.target.closest('[data-a]');if(el&&!el.disabled){A[el.dataset.a](el);return}if(e.target===veil)closeSheet()});
 render();
 sync();setInterval(sync,20000);window.addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
