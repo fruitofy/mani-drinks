@@ -56,6 +56,12 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 .gbox span{font-size:19px;font-weight:800}
 .gbox b{font-size:30px;font-weight:800}
 .gbox small{grid-column:1/-1;font-size:14px;opacity:.92}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--card);border-radius:20px;padding:6px}
+.seg button{border-radius:15px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mute)}
+.seg span{font-size:18px;font-weight:800}
+.seg b{font-size:17px}
+.seg button[aria-pressed="true"]{background:var(--see);color:#fff}
+.seg button[data-t="d"][aria-pressed="true"]{background:#6d28d9}
 .dbox{background:#6d28d9;color:#fff;border-radius:20px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .dbox span{font-size:19px;font-weight:800}
 .dbox b{font-size:26px;font-weight:800}
@@ -166,12 +172,12 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 /* ---------- words ---------- */
 const T={
 ur:{app:'مانی ڈرنکس',in:'مال آیا',inS:'خریداری کا مال گودام میں',out:'دکان کو بھیجا',outS:'گودام سے دکان',see:'سٹاک دیکھیں',seeS:'تصویر دبائیں، مزید آپشن کھلیں گے',day:'آج کا حساب',dayS:'روزانہ کی خریداری اور ترسیل',
-scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',addP:'نئی چیز شامل کریں',pName:'چیز کا نام',pCat:'قسم',needName:'چیز کا نام لکھیں',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
+scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',dIn:'ڈسپلے میں ڈالا',dOut:'ڈسپلے سے نکالا',addP:'نئی چیز شامل کریں',pName:'چیز کا نام',pCat:'قسم',needName:'چیز کا نام لکھیں',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
 saved:'محفوظ ہو گیا',pick:'یہ بارکوڈ نیا ہے۔ نیچے سے اس کی چیز چنیں۔',linked:'بارکوڈ جڑ گیا',noRead:'بارکوڈ نہیں پڑھا گیا۔ قریب سے صاف تصویر لیں۔',retry:'دوبارہ تصویر لیں',typeIt:'یا نمبر لکھیں',ok:'ٹھیک',
 low:'گودام میں اتنا مال نہیں ہے',entries:'اندراج',none:'کوئی اندراج نہیں',del:'یہ اندراج ہٹائیں؟',yes:'ہاں، ہٹائیں',no:'نہیں',today:'آج',
 trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں',conn:'فون آپس میں جوڑیں',code:'دکان کا کوڈ',codeH:'پہلا فون جو کوڈ رکھے، وہی کوڈ ہر فون میں ڈالیں (کم از کم 4 ہندسے)۔',badCode:'کوڈ غلط ہے',noNet:'انٹرنیٹ نہیں ہے',joined:'فون جڑ گیا',synced:'سب کچھ محفوظ ہے',pending:'بھیجنا باقی ہے',syncNow:'ابھی بھیجیں',solo:'یہ فون ابھی جڑا نہیں۔ اندراج صرف اسی فون میں ہیں۔'},
 en:{app:'Mani Drinks',in:'Stock In',inS:'Purchased goods into godam',out:'Sent to Shop',outS:'Godam to shop',see:'See Stock',seeS:'Tap a picture for more options',day:'Today',dayS:'Daily purchase and transfer record',
-scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',addP:'Add a new product',pName:'Product name',pCat:'Category',needName:'Enter the product name',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
+scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',dIn:'Put on display',dOut:'Taken off display',addP:'Add a new product',pName:'Product name',pCat:'Category',needName:'Enter the product name',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
 saved:'Saved',pick:'New barcode. Pick its product below.',linked:'Barcode linked',noRead:'Could not read the barcode. Take a closer, clear photo.',retry:'Take photo again',typeIt:'Or type the number',ok:'OK',
 low:'Not enough stock in godam',entries:'entries',none:'No entries',del:'Remove this entry?',yes:'Yes, remove',no:'No',today:'Today',
 trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode',conn:'Connect the phones',code:'Shop code',codeH:'The first phone sets the code. Enter the same code on every phone (at least 4 characters).',badCode:'Wrong code',noNet:'No internet',joined:'Phone connected',synced:'Everything is saved',pending:'waiting to upload',syncNow:'Upload now',solo:'This phone is not connected yet. Entries are on this phone only.'}
@@ -208,7 +214,7 @@ CATS.forEach(c=>c.p.forEach(([name,ppc])=>{const p={id:c.k+':'+name,cat:c,name,p
 const mem={};
 function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function keep(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]),DISP=load('md_disp',{}),CUST=load('md_cust',[]);
+let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]),DISP=load('md_disp',{}),CUST=load('md_cust',[]),DTX=load('md_dtx',[]);
 const byName=(a,b)=>a.name.localeCompare(b.name,'en',{numeric:true,sensitivity:'base'});
 function addProd(c){if(!c||!c.id||BYID[c.id])return false;const cat=CATS.find(x=>x.k===c.k)||CATS[CATS.length-1];const p={id:c.id,cat,name:c.name,ppc0:1};PRODS.push(p);BYID[p.id]=p;return true}
 CUST.forEach(addProd);
@@ -216,7 +222,7 @@ let OUT=load('md_out',[]),SEQ=load('md_seq',0),CODE=load('md_code',''),DEL=load(
 const SB='https://ytqwaniyrwippvaoldjg.supabase.co',KEY='sb_publishable_goUM701a3rJoAwaIu7aPDg_M7A73Lc1';
 const uid=()=>Date.now()+'-'+Math.floor(Math.random()*1e6);
 function emit(e,v,i){OUT.push({i:i||uid(),e,v});keep('md_out',OUT);dot();sync()}
-function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ppd',PPD);keep('md_rate',RATE);keep('md_disp',DISP);keep('md_cust',CUST);keep('md_ideas',IDEAS);keep('md_idr',IDR);keep('md_ph',PH);keep('md_del',DEL)}
+function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ppd',PPD);keep('md_rate',RATE);keep('md_disp',DISP);keep('md_cust',CUST);keep('md_dtx',DTX);keep('md_ideas',IDEAS);keep('md_idr',IDR);keep('md_ph',PH);keep('md_del',DEL)}
 function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
   case 'tx':if(DEL[v.i]||TX.some(x=>x.i===v.i))return false;TX.push(v);return true;
   case 'del':if(DEL[v])return false;DEL[v]=1;TX=TX.filter(x=>x.i!==v);return true;
@@ -227,6 +233,7 @@ function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
   case 'idr':if(!v.r||IDR.some(x=>x.r===v.r))return false;IDR.push(v);return true;
   case 'disp':if(DISP[v.p]===v.n)return false;DISP[v.p]=v.n;return true;
   case 'prod':if(!addProd(v))return false;CUST.push(v);return true;
+  case 'dtx':if(!v.i||DTX.some(x=>x.i===v.i))return false;DTX.push(v);return true;
   case 'ppd':if(PPD[v.p]===v.n)return false;PPD[v.p]=v.n;return true;
   case 'ph':if(PH[v.p]===v.d)return false;PH[v.p]=v.d;return true}return false}
 async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -237,7 +244,7 @@ async function sync(){
   try{
     while(OUT.length){const part=OUT.slice(0,25);await rpc('md_push',{c:CODE,evs:part});const ids=new Set(part.map(e=>e.i));OUT=OUT.filter(e=>!ids.has(e.i));keep('md_out',OUT)}
     for(;;){const rows=await rpc('md_pull',{c:CODE,since:Math.max(0,SEQ-40)});let max=SEQ;const last=new Map(),list=[];
-      rows.forEach(r=>{if(r.seq>max)max=r.seq;const d=r.data;if(!d)return;if(d.e==='tx'||d.e==='del'||d.e==='idea'||d.e==='idr'||d.e==='prod')list.push(d);else last.set(d.e+':'+(d.e==='bar'?d.v.c:d.e==='rate'?d.v.p+'|'+d.v.k:d.v.p),d)});
+      rows.forEach(r=>{if(r.seq>max)max=r.seq;const d=r.data;if(!d)return;if(d.e==='tx'||d.e==='del'||d.e==='idea'||d.e==='idr'||d.e==='prod'||d.e==='dtx')list.push(d);else last.set(d.e+':'+(d.e==='bar'?d.v.c:d.e==='rate'?d.v.p+'|'+d.v.k:d.v.p),d)});
       list.concat([...last.values()]).forEach(d=>{if(applyEv(d))changed=true});
       const adv=max>SEQ;SEQ=max;keep('md_seq',SEQ);if(rows.length<300||!adv)break}
     syncErr=false;
@@ -247,7 +254,7 @@ async function sync(){
   dot();
 }
 function dot(){const e=document.getElementById('st');if(!e)return;e.textContent=!CODE?'🔗':OUT.length?'⏳ '+OUT.length:syncErr?'📴':'✓';e.style.background=!CODE?'#e0b100':OUT.length||syncErr?'rgba(255,255,255,.18)':'#178a4c'}
-function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));CUST.forEach(c=>OUT.push({i:uid(),e:'prod',v:c}));Object.keys(DISP).forEach(p=>OUT.push({i:uid(),e:'disp',v:{p,n:DISP[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
+function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));CUST.forEach(c=>OUT.push({i:uid(),e:'prod',v:c}));DTX.forEach(x=>OUT.push({i:x.i,e:'dtx',v:x}));Object.keys(DISP).forEach(p=>OUT.push({i:uid(),e:'disp',v:{p,n:DISP[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
 const S={lang:load('md_lang','ur'),view:'home',mode:null,cat:null,day:ymd(new Date()),pend:null};
 const t=k=>T[S.lang][k];
 const n1=p=>PPC[p.id]||p.ppc0,ppd=p=>PPD[p.id]||1,ppc=p=>n1(p)*ppd(p);
@@ -258,7 +265,7 @@ function fmt(q,p){const C=ppc(p),D=ppd(p),neg=q<0;if(D>1&&n1(p)<=1){}q=Math.abs(
   if(n1(p)>1){const c=Math.floor(q/C);q%=C;if(c)a.push(c+' '+t('carton'))}
   if(D>1){const d=Math.floor(q/D);q%=D;if(d)a.push(d+' '+t('box'))}
   if(q||!a.length)a.push(q+' '+t('piece'));return (neg?'− ':'')+a.join(' + ')}
-function badge(q,p){const n=n1(p)>1?ppc(p):ppd(p);const txt=n>1?(Math.floor(Math.abs(q)/n)+(Math.abs(q)%n?'+':'')):Math.abs(q);
+function badge(q,p){const n=n1(p)>1?ppc(p):ppd(p);const txt=n>1&&Math.abs(q)>=n?(Math.floor(Math.abs(q)/n)+(Math.abs(q)%n?'+':'')):Math.abs(q);
   return '<span class="badge num '+(q<0?'neg':q===0?'zero':'')+'">'+(q<0?'−':'')+(q===0?'0':'📦 '+txt)+'</span>'}
 function pic(p){if(PH[p.id])return '<div class="pic"><img alt="" src="'+PH[p.id]+'"></div>';
   return '<div class="pic" style="background:'+p.cat.c+'"><span class="ini ltr">'+esc(p.name)+'</span></div>'}
@@ -291,14 +298,14 @@ function ideasV(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   h+=L.length?L.map(x=>{const d=new Date(x.t);return '<div class="idea"><small class="num">'+esc(x.name||'')+' · '+d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</small><p class="u">'+esc(x.text)+'</p>'+IDR.filter(r=>r.i===x.i).sort((a,b)=>a.t-b.t).map(r=>'<div class="rep u"><b>'+t('reply')+':</b> '+esc(r.text)+'</div>').join('')+'</div>'}).join(''):'<div class="empty u">'+t('none')+'</div>';
   return h}
 function micUI(){const b=document.getElementById('mic');if(b){b.style.background=REC?'var(--bad)':'var(--out)';b.lastElementChild.textContent=t(REC?'listening':'speak')}}
-function scanBtn(){return (S.mode==='see'?'<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button>':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
+function scanBtn(){return (S.mode==='see'?'<div class="seg"><button data-a="tab" data-t="g" aria-pressed="'+(S.tab!=='d')+'"><span class="u">🏬 '+t('godam')+'</span><b class="num">'+money(godamAt(ymd(new Date())).cv)+'</b></button><button data-a="tab" data-t="d" aria-pressed="'+(S.tab==='d')+'"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></button></div>'+'<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button>':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
   (S.pend?'<div class="link-banner u">'+t('pick')+' <span class="num">'+esc(S.pend)+'</span> <button class="lang" style="background:var(--ink)" data-a="drop">'+t('cancel')+'</button></div>':'')}
 function cats(){
   return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+PRODS.filter(p=>p.cat===c).length+'</small></div></button>').join('')+'</div>';
 }
 function prods(){
-  const st=stockAll();
-  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat).sort(byName).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge((st[p.id]||{g:0}).g,p)+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
+  const st=stockAll(),DA=dispAll();
+  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat).sort(byName).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge(S.mode==='see'&&S.tab==='d'?(DA[p.id]||0):(st[p.id]||{g:0}).g,p)+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
 }
 function day(){
   const d=new Date(S.day+'T12:00:00'),isT=S.day===ymd(new Date());
@@ -318,7 +325,7 @@ function closeSheet(){stopScan();veil.classList.remove('on');veil.innerHTML='';Q
 function head(p,sub){return '<div class="top">'+pic(p)+'<div style="flex:1;min-width:0"><h2 class="ltr">'+esc(p.name)+'</h2>'+(sub?'<p class="u">'+sub+'</p>':'')+'</div><button class="x" data-a="close" aria-label="close">✕</button></div>'}
 const padH=(a,dot)=>'<div class="pad">'+[1,2,3,4,5,6,7,8,9].map(d=>'<button data-a="'+a+'" data-d="'+d+'">'+d+'</button>').join('')+(dot?'<button data-a="'+a+'" data-d=".">.</button>':'<button data-a="'+a+'" data-d="c" aria-label="clear">C</button>')+'<button data-a="'+a+'" data-d="0">0</button><button data-a="'+a+'" data-d="b" aria-label="backspace">⌫</button></div>';
 const padKey=(cur,d,max)=>d==='c'?'':d==='b'?cur.slice(0,-1):d==='.'?(cur.includes('.')?cur:(cur||'0')+'.'):cur.length<(max||4)?(cur==='0'?'':cur)+d:cur;
-const money=n=>'Rs '+(Math.round(n*100)/100).toLocaleString('en');
+const money=n=>'Rs '+((Math.round(n*100)/100)||0).toLocaleString('en');
 function saleVal(p,n){const r=RATE[p.id]||{},z={c:ppc(p),d:ppd(p),p:1};let tot=0;
   for(const k of ['c','d','p']){const q=n[k]||0;if(!q)continue;const u=r[k]!=null?r[k]:r.p!=null?r.p*z[k]:(k==='c'&&r.d!=null)?r.d*n1(p):null;if(u==null)return null;tot+=q*u}return Math.round(tot)}
 function txVal(x){if(x.s!=null)return x.s;const p=BYID[x.p];if(!p)return 0;const v=saleVal(p,(x.n&&typeof x.n==='object')?x.n:{p:x.q});return v==null?0:v}
@@ -327,7 +334,12 @@ function godamAt(day,before){const m={};TX.forEach(x=>{if(before?x.d<day:x.d<=da
   Object.keys(m).forEach(id=>{const p=BYID[id],q=m[id];if(!p||q<=0)return;sv+=stockVal(q,p)||0;const c=unitCost(p);if(c)cv+=q*c.p});return {sv:Math.round(sv),cv:Math.round(cv)}}
 function saleRows(day){const m={};TX.filter(x=>x.d===day&&x.k==='out').forEach(x=>{const r=m[x.p]||(m[x.p]={q:0,v:0});r.q+=x.q;r.v+=txVal(x)});
   return Object.keys(m).map(id=>{const p=BYID[id],r=m[id];if(!p)return null;const c=unitCost(p);return {p,q:r.q,v:r.v,c:c?Math.round(r.q*c.p):null}}).filter(r=>r&&(r.q||r.v)).sort((a,b)=>byName(a.p,b.p))}
-function dispTotal(){let v=0;Object.keys(DISP).forEach(id=>{const p=BYID[id];if(p)v+=stockVal(DISP[id],p)||0});return Math.round(v)}
+function dispAll(){const m={};Object.keys(DISP).forEach(id=>m[id]=DISP[id]);DTX.forEach(x=>m[x.p]=(m[x.p]||0)+x.q);return m}
+const dispQty=p=>dispAll()[p.id]||0;
+const sval=(q,p)=>q<0?-(stockVal(-q,p)||0):(stockVal(q,p)||0);
+function dispTotal(){const m=dispAll();let v=0;Object.keys(m).forEach(id=>{const p=BYID[id];if(p)v+=sval(m[id],p)});return Math.round(v)}
+function dispSheet(p){const q=dispQty(p);O=p;
+  openSheet(head(p,t('disp'))+'<div class="dbox"><span class="u">'+fmt(q,p)+'</span><b class="num">'+money(sval(q,p))+'</b></div><div class="opts"><button class="opt in" data-a="oq" data-m="din"><span class="big">➕</span><span class="u">'+t('dIn')+'</span></button><button class="opt out" data-a="oq" data-m="dout"><span class="big">➖</span><span class="u">'+t('dOut')+'</span></button></div>','see')}
 function saleSheet(){const R=saleRows(S.day),v=R.reduce((n,r)=>n+r.v,0),K=R.filter(r=>r.c!=null),c=K.reduce((n,r)=>n+r.c,0),pf=K.reduce((n,r)=>n+r.v-r.c,0),miss=R.length>K.length;
   let h='<div class="top"><h2 class="u">'+t('saleD')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div>';
   h+='<div class="salebox" style="box-shadow:none"><span class="u">'+t('sale')+'</span><b class="num">'+money(v)+'</b></div>';
@@ -342,14 +354,14 @@ function qtySheet(p,mode){
   if(!(Q&&Q.p===p))Q={p,mode,u:'c',n:{c:'',d:'',p:''}};
   const g=(stockAll()[p.id]||{g:0}).g,pcs=qPcs(),W={c:'carton',d:'box',p:'piece'},un=[];
   un.push(['c','📦',ppc(p)],['d','🗃️',ppd(p)],['p','🔹',1]);
-  let h=head(p,mode==='disp'?t('setDisp'):t('godam')+': '+fmt(g,p));
+  const isD=mode==='din'||mode==='dout';let h=head(p,isD?t(mode==='din'?'dIn':'dOut')+' · '+fmt(dispQty(p),p):t('godam')+': '+fmt(g,p));
   if(un.length>1)h+='<div class="units" style="grid-template-columns:repeat('+un.length+',1fr)">'+un.map(([k,ic,n])=>'<button class="unit" data-a="unit" data-u="'+k+'" aria-pressed="'+(Q.u===k)+'"><span class="big">'+ic+'</span><span class="u">'+t(W[k])+'</span><b class="num cnt">'+(Q.n[k]||'0')+'</b><small class="num">× '+n+'</small></button>').join('')+'</div>';
   h+='<div class="sz"><button data-a="setn" data-w="ppc" data-f="q"><span class="u">1 '+t('carton')+' =</span> <b class="num">'+n1(p)+'</b> <span class="u">'+t('box')+'</span> ✎</button><button data-a="setn" data-w="ppd" data-f="q"><span class="u">1 '+t('box')+' =</span> <b class="num">'+ppd(p)+'</b> <span class="u">'+t('piece')+'</span> ✎</button><button data-a="rates" data-f="q">💰 <span class="u">'+t('rate')+'</span> ✎</button></div>';
   h+='<div class="qty"><b class="num">'+(Q.n[Q.u]||'0')+'</b><span class="u">'+t(W[Q.u])+'</span></div>';
   if(pcs)h+='<div class="tot u">'+t('total')+': '+fmt(pcs,p)+(un.length>1?' <span class="num">= '+pcs+'</span> '+t('piece'):'')+(saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0})!=null?' · <span class="num">'+money(saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}))+'</span>':'')+'</div>';
   if(mode==='out'&&pcs>g)h+='<div class="warn u">⚠ '+t('low')+'</div>';
   h+=padH('key')+'<button class="go" data-a="save" '+(pcs?'':'disabled')+'><span>✓</span><span class="u">'+t('save')+'</span></button>';
-  openSheet(h,mode==='disp'?'see':mode);
+  openSheet(h,mode==='din'?'in':mode==='dout'?'out':mode);
 }
 let N=null;
 function numSheet(){const p=N.p,isR=N.w==='rate',W={b:t('buy'),c:t('sell')+': '+t('carton'),d:t('sell')+': '+t('box'),p:t('sell')+': '+t('piece')};
@@ -364,8 +376,8 @@ function rateSheet(p){const r=RATE[p.id]||{},c=unitCost(p),W={c:'carton',d:'box'
 function optSheet(p){
   const st=stockAll()[p.id]||{g:0,s:0},hasBar=Object.keys(BAR).some(b=>BAR[b]===p.id);
   openSheet(head(p)+(function(){const c=unitCost(p),v=q=>{const x=stockVal(q,p);return '<em class="num">'+(x==null?'Rs –':money(x))+'</em>'};
-     const dq=DISP[p.id]||0;
-     return '<div class="two"><div><b class="u">'+fmt(st.g,p)+'</b>'+v(st.g)+'<span class="u">'+t('godam')+'</span></div><button data-a="oq" data-m="disp" style="border-radius:16px;padding:10px;text-align:center;background:#ede9fe"><b class="u" style="display:block;font-size:22px;font-weight:800">'+fmt(dq,p)+'</b>'+v(dq)+'<span class="u" style="font-size:14px;color:var(--mute)">'+t('disp')+' ✎</span></button></div>'+(c?'<div class="tot u">'+t('atBuy')+': '+t('godam')+' <span class="num">'+money(Math.max(0,st.g)*c.p)+'</span></div>':'')})()+
+     const dq=dispQty(p);
+     return '<div class="two"><div><b class="u">'+fmt(st.g,p)+'</b>'+v(st.g)+'<span class="u">'+t('godam')+'</span></div><button data-a="dsheet" style="border-radius:16px;padding:10px;text-align:center;background:#ede9fe"><b class="u" style="display:block;font-size:22px;font-weight:800">'+fmt(dq,p)+'</b><em class="num">'+money(sval(dq,p))+'</em><span class="u" style="font-size:14px;color:var(--mute)">'+t('disp')+' ✎</span></button></div>'+(c?'<div class="tot u">'+t('atBuy')+': '+t('godam')+' <span class="num">'+money(Math.max(0,st.g)*c.p)+'</span></div>':'')})()+
    '<div class="opts"><button class="opt in" data-a="oq" data-m="in"><span class="big">📥</span><span class="u">'+t('in')+'</span></button><button class="opt out" data-a="oq" data-m="out"><span class="big">🏪</span><span class="u">'+t('out')+'</span></button>'+
    '<button class="opt" data-a="photo"><span class="big">🖼️</span><span class="u">'+t('photo')+'</span></button><button class="opt" data-a="scanlink"><span class="big">'+(hasBar?'✅':'📷')+'</span><span class="u">'+t(hasBar?'barOk':'bar')+'</span></button></div>'+
    '<button class="step" data-a="rates"><span class="u">💰 '+t('rate')+'</span><b class="num">'+((RATE[p.id]||{}).p?money(RATE[p.id].p):'–')+' ✎</b></button><button class="step" data-a="setn" data-w="ppc"><span class="u">'+t('inCarB')+'</span><b class="num">'+n1(p)+' ✎</b></button><button class="step" data-a="setn" data-w="ppd"><span class="u">'+t('inBox')+'</span><b class="num">'+ppd(p)+' ✎</b></button>','see');
@@ -414,7 +426,9 @@ const A={
  back(){if(S.view==='prods'){S.view='cats';S.cat=null}else{S.view='home';S.mode=null;S.pend=null}render()},
  cat(el){S.cat=CATS[+el.dataset.i];S.view='prods';render()},
  prod(el){const p=BYID[el.dataset.id];if(S.pend){BAR[S.pend]=p.id;keep('md_bar',BAR);emit('bar',{c:S.pend,p:p.id});S.pend=null;toast(t('linked'));render();if(S.mode!=='see')qtySheet(p,S.mode);return}
-   if(S.mode==='see')optSheet(p);else qtySheet(p,S.mode)},
+   if(S.mode==='see'){if(S.tab==='d')dispSheet(p);else optSheet(p)}else qtySheet(p,S.mode)},
+ tab(el){S.tab=el.dataset.t;render(true)},
+ dsheet(){dispSheet(O)},
  close(){closeSheet()},
  saled(){saleSheet()},
  addp(){openSheet('<div class="top"><h2 class="u">➕ '+t('addP')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><label class="u" for="pcat">'+t('pCat')+'</label><select id="pcat" class="u">'+CATS.map(c=>'<option value="'+c.k+'"'+(S.cat===c?' selected':'')+'>'+c.ic+' '+(S.lang==='ur'?c.ur:c.en)+'</option>').join('')+'</select><label class="u" for="pname">'+t('pName')+'</label><div class="field"><input id="pname" autocomplete="off" style="direction:inherit;font-size:20px"></div><button class="go" data-a="addpok"><span>✓</span><span class="u">'+t('save')+'</span></button>','see')},
@@ -430,7 +444,7 @@ const A={
  unit(el){Q.u=el.dataset.u;qtySheet(Q.p,Q.mode)},
  key(el){Q.n[Q.u]=padKey(Q.n[Q.u],el.dataset.d);qtySheet(Q.p,Q.mode)},
  save(){const pcs=qPcs();if(!pcs)return;const p=Q.p,now=new Date();
-   if(Q.mode==='disp'){DISP[p.id]=pcs;keep('md_disp',DISP);emit('disp',{p:p.id,n:pcs});Q=null;render(true);optSheet(p);toast('✓ '+t('saved'));return}
+   if(Q.mode==='din'||Q.mode==='dout'){const v={i:uid(),t:now.getTime(),d:ymd(now),p:p.id,q:Q.mode==='din'?pcs:-pcs};DTX.push(v);keep('md_dtx',DTX);emit('dtx',v,v.i);Q=null;render(true);dispSheet(p);toast('✓ '+t('saved'));return}
    const x={i:uid(),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:pcs,n:{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}};if(Q.mode==='in'&&unitCost(p))x.a=Math.round(pcs*unitCost(p).p);{const sv=saleVal(p,x.n);if(sv!=null)x.s=sv}TX.push(x);
    const ok=keep('md_tx',TX);emit('tx',x,x.i);closeSheet();render();toast('✓ '+t('saved'),!ok)},
  setn(el){const f=el.dataset.f==='q';N={p:f?Q.p:O,w:el.dataset.w,n:'',f};numSheet()},
