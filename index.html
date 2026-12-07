@@ -52,7 +52,7 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .sum div{background:var(--card);border-radius:18px;padding:12px 14px;border-inline-start:8px solid var(--in)}
 .sum div.o{border-color:var(--out)}
-.gbox{background:var(--see);color:#fff;border-radius:20px;padding:12px 18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
+.gbox{width:100%;text-align:start;box-shadow:0 4px 0 rgba(0,0,0,.2);background:var(--see);color:#fff;border-radius:20px;padding:12px 18px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px}
 .gbox span{font-size:19px;font-weight:800}
 .gbox b{font-size:30px;font-weight:800}
 .gbox small{grid-column:1/-1;font-size:14px;opacity:.92}
@@ -317,7 +317,7 @@ function day(){
   return '<div class="daynav"><button data-a="day" data-n="-1" aria-label="previous day">'+(S.lang==='ur'?'→':'←')+'</button><b class="num">'+(isT?'<span class="u">'+t('today')+'</span> · ':'')+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</b><button data-a="day" data-n="1" aria-label="next day" '+(isT?'disabled style="opacity:.3"':'')+'>'+(S.lang==='ur'?'←':'→')+'</button></div>'+
    (function(){const L=TX.filter(x=>x.d===S.day&&!gone(BYID[x.p])),o=L.reduce((n,x)=>n+(x.k==='out'?txVal(x):0),0),b=L.reduce((n,x)=>n+(x.k==='in'?costVal(x):0),0),R=saleRows(S.day),pf=R.reduce((n,r)=>n+(r.c!=null?r.v-r.c:0),0);DAYV={o,b};
      const G=godamAt(S.day);
-     return '<div class="gbox"><span class="u">🏬 '+t('gTotal')+'</span><b class="num">'+money(G.cv)+'</b><small class="u">'+t('atSell')+' <span class="num">'+money(G.sv)+'</span></small></div><button class="salebox" data-a="saled"><span class="u">'+t('sale')+' ›</span><b class="num">'+money(o)+'</b></button><div class="sum"><div><b class="num sm">'+money(b)+'</b><span class="u">'+t('purch')+'</span></div><div class="o"><b class="num sm" style="color:var(--'+(pf<0?'bad':'in')+')">'+money(pf)+'</b><span class="u">'+t('profit')+'</span></div></div><div class="dbox"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></div>'})()+
+     return '<button class="gbox" data-a="gsheet"><span class="u">🏬 '+t('gTotal')+' ›</span><b class="num">'+money(G.cv)+'</b><small class="u">'+t('atSell')+' <span class="num">'+money(G.sv)+'</span></small></button><button class="salebox" data-a="saled"><span class="u">'+t('sale')+' ›</span><b class="num">'+money(o)+'</b></button><div class="sum"><div><b class="num sm">'+money(b)+'</b><span class="u">'+t('purch')+'</span></div><div class="o"><b class="num sm" style="color:var(--'+(pf<0?'bad':'in')+')">'+money(pf)+'</b><span class="u">'+t('profit')+'</span></div></div><div class="dbox"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></div>'})()+
    '<div class="sec u"><i></i>'+t('purch')+' · <span class="num">'+money(DAYV.b)+'</span></div>'+rows('in')+'<div class="sec o u"><i></i>'+t('out')+' = '+t('sale')+' · <span class="num">'+money(DAYV.o)+'</span></div>'+rows('out');
 }
 
@@ -335,6 +335,11 @@ function txVal(x){if(x.s!=null)return x.s;const p=BYID[x.p];if(!p)return 0;const
 function stockVal(q,p){if(q<=0)return 0;const C=ppc(p),D=ppd(p),n={c:0,d:0,p:0};if(n1(p)>1){n.c=Math.floor(q/C);q%=C}if(D>1){n.d=Math.floor(q/D);q%=D}n.p=q;return saleVal(p,n)}
 function godamAt(day,before){const m={};TX.forEach(x=>{if(before?x.d<day:x.d<=day)m[x.p]=(m[x.p]||0)+(x.k==='in'?x.q:-x.q)});let sv=0,cv=0;
   Object.keys(m).forEach(id=>{const p=BYID[id],q=m[id];if(gone(p)||q<=0)return;sv+=stockVal(q,p)||0;const c=unitCost(p);if(c)cv+=q*c.p});return {sv:Math.round(sv),cv:Math.round(cv)}}
+function godamSheet(){const m={};TX.forEach(x=>{if(x.d<=S.day)m[x.p]=(m[x.p]||0)+(x.k==='in'?x.q:-x.q)});
+  const R=Object.keys(m).map(id=>({p:BYID[id],q:m[id]})).filter(r=>!gone(r.p)&&r.q).sort((a,b)=>byName(a.p,b.p)),G=godamAt(S.day);
+  let h='<div class="top"><h2 class="u">🏬 '+t('gTotal')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><div class="gbox" style="box-shadow:none"><span class="u">'+t('atBuy')+'</span><b class="num">'+money(G.cv)+'</b><small class="u">'+t('atSell')+' <span class="num">'+money(G.sv)+'</span></small></div>';
+  h+=R.length?R.map(r=>{const c=unitCost(r.p);return '<div class="row">'+pic(r.p)+'<div class="mid"><b class="ltr">'+esc(r.p.name)+'</b><span class="u"'+(r.q<0?' style="color:var(--bad)"':'')+'>'+fmt(r.q,r.p)+' · <span class="num">'+(c&&r.q>0?money(r.q*c.p):'Rs –')+'</span></span></div></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>';
+  openSheet(h,'see')}
 function saleRows(day){const m={};TX.filter(x=>x.d===day&&x.k==='out').forEach(x=>{const r=m[x.p]||(m[x.p]={q:0,v:0});r.q+=x.q;r.v+=txVal(x)});
   return Object.keys(m).map(id=>{const p=BYID[id],r=m[id];if(gone(p))return null;const c=unitCost(p);return {p,q:r.q,v:r.v,c:c?Math.round(r.q*c.p):null}}).filter(r=>r&&(r.q||r.v)).sort((a,b)=>byName(a.p,b.p))}
 function dispAll(){const m={};Object.keys(DISP).forEach(id=>m[id]=DISP[id]);DTX.forEach(x=>m[x.p]=(m[x.p]||0)+x.q);return m}
@@ -434,6 +439,7 @@ const A={
  dsheet(){dispSheet(O)},
  close(){closeSheet()},
  saled(){saleSheet()},
+ gsheet(){godamSheet()},
  hideok(el){const k=el.dataset.k;HID[k]=1;keep('md_hid',HID);emit('hide',{p:k,n:1});closeSheet();if(k.indexOf('cat:')===0){S.view='cats';S.cat=null}render(true);toast('✓ '+t('removed'))},
  addp(){openSheet('<div class="top"><h2 class="u">➕ '+t('addP')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><label class="u" for="pcat">'+t('pCat')+'</label><select id="pcat" class="u">'+CATS.map(c=>'<option value="'+c.k+'"'+(S.cat===c?' selected':'')+'>'+c.ic+' '+(S.lang==='ur'?c.ur:c.en)+'</option>').join('')+'</select><label class="u" for="pname">'+t('pName')+'</label><div class="field"><input id="pname" autocomplete="off" style="direction:inherit;font-size:20px"></div><button class="go" data-a="addpok"><span>✓</span><span class="u">'+t('save')+'</span></button>','see')},
  addpok(){const name=(document.getElementById('pname').value||'').trim(),k=document.getElementById('pcat').value;if(!name){toast(t('needName'),true);return}
