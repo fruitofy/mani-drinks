@@ -42,6 +42,7 @@ main{padding:16px;display:flex;flex-direction:column;gap:14px;flex:1}
 .job b{display:block;font-size:26px;font-weight:800}
 .job small{display:block;font-size:16px;opacity:.92}
 .job.in{background:var(--in)} .job.out{background:var(--out)} .job.see{background:var(--see)} .job.day{background:var(--ink)} .job.ideas{background:#6d28d9}
+select{width:100%;height:54px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:inherit;font-size:19px;background:#fff;color:var(--ink)}
 textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px 14px;font:inherit;font-size:19px;background:#fff;color:var(--ink);resize:vertical}
 .idea{background:var(--card);border-radius:16px;padding:10px 14px;border-inline-start:8px solid #6d28d9}
 .idea p{margin:4px 0;font-size:18px;overflow-wrap:anywhere}
@@ -165,12 +166,12 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 /* ---------- words ---------- */
 const T={
 ur:{app:'مانی ڈرنکس',in:'مال آیا',inS:'خریداری کا مال گودام میں',out:'دکان کو بھیجا',outS:'گودام سے دکان',see:'سٹاک دیکھیں',seeS:'تصویر دبائیں، مزید آپشن کھلیں گے',day:'آج کا حساب',dayS:'روزانہ کی خریداری اور ترسیل',
-scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
+scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',addP:'نئی چیز شامل کریں',pName:'چیز کا نام',pCat:'قسم',needName:'چیز کا نام لکھیں',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
 saved:'محفوظ ہو گیا',pick:'یہ بارکوڈ نیا ہے۔ نیچے سے اس کی چیز چنیں۔',linked:'بارکوڈ جڑ گیا',noRead:'بارکوڈ نہیں پڑھا گیا۔ قریب سے صاف تصویر لیں۔',retry:'دوبارہ تصویر لیں',typeIt:'یا نمبر لکھیں',ok:'ٹھیک',
 low:'گودام میں اتنا مال نہیں ہے',entries:'اندراج',none:'کوئی اندراج نہیں',del:'یہ اندراج ہٹائیں؟',yes:'ہاں، ہٹائیں',no:'نہیں',today:'آج',
 trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں',conn:'فون آپس میں جوڑیں',code:'دکان کا کوڈ',codeH:'پہلا فون جو کوڈ رکھے، وہی کوڈ ہر فون میں ڈالیں (کم از کم 4 ہندسے)۔',badCode:'کوڈ غلط ہے',noNet:'انٹرنیٹ نہیں ہے',joined:'فون جڑ گیا',synced:'سب کچھ محفوظ ہے',pending:'بھیجنا باقی ہے',syncNow:'ابھی بھیجیں',solo:'یہ فون ابھی جڑا نہیں۔ اندراج صرف اسی فون میں ہیں۔'},
 en:{app:'Mani Drinks',in:'Stock In',inS:'Purchased goods into godam',out:'Sent to Shop',outS:'Godam to shop',see:'See Stock',seeS:'Tap a picture for more options',day:'Today',dayS:'Daily purchase and transfer record',
-scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
+scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',addP:'Add a new product',pName:'Product name',pCat:'Category',needName:'Enter the product name',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
 saved:'Saved',pick:'New barcode. Pick its product below.',linked:'Barcode linked',noRead:'Could not read the barcode. Take a closer, clear photo.',retry:'Take photo again',typeIt:'Or type the number',ok:'OK',
 low:'Not enough stock in godam',entries:'entries',none:'No entries',del:'Remove this entry?',yes:'Yes, remove',no:'No',today:'Today',
 trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode',conn:'Connect the phones',code:'Shop code',codeH:'The first phone sets the code. Enter the same code on every phone (at least 4 characters).',badCode:'Wrong code',noNet:'No internet',joined:'Phone connected',synced:'Everything is saved',pending:'waiting to upload',syncNow:'Upload now',solo:'This phone is not connected yet. Entries are on this phone only.'}
@@ -207,12 +208,14 @@ CATS.forEach(c=>c.p.forEach(([name,ppc])=>{const p={id:c.k+':'+name,cat:c,name,p
 const mem={};
 function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function keep(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]),DISP=load('md_disp',{});
+let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]),DISP=load('md_disp',{}),CUST=load('md_cust',[]);
+function addProd(c){if(!c||!c.id||BYID[c.id])return false;const cat=CATS.find(x=>x.k===c.k)||CATS[CATS.length-1];const p={id:c.id,cat,name:c.name,ppc0:1};PRODS.push(p);BYID[p.id]=p;return true}
+CUST.forEach(addProd);
 let OUT=load('md_out',[]),SEQ=load('md_seq',0),CODE=load('md_code',''),DEL=load('md_del',{});
 const SB='https://ytqwaniyrwippvaoldjg.supabase.co',KEY='sb_publishable_goUM701a3rJoAwaIu7aPDg_M7A73Lc1';
 const uid=()=>Date.now()+'-'+Math.floor(Math.random()*1e6);
 function emit(e,v,i){OUT.push({i:i||uid(),e,v});keep('md_out',OUT);dot();sync()}
-function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ppd',PPD);keep('md_rate',RATE);keep('md_disp',DISP);keep('md_ideas',IDEAS);keep('md_idr',IDR);keep('md_ph',PH);keep('md_del',DEL)}
+function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ppd',PPD);keep('md_rate',RATE);keep('md_disp',DISP);keep('md_cust',CUST);keep('md_ideas',IDEAS);keep('md_idr',IDR);keep('md_ph',PH);keep('md_del',DEL)}
 function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
   case 'tx':if(DEL[v.i]||TX.some(x=>x.i===v.i))return false;TX.push(v);return true;
   case 'del':if(DEL[v])return false;DEL[v]=1;TX=TX.filter(x=>x.i!==v);return true;
@@ -222,6 +225,7 @@ function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
   case 'idea':if(!v.i||IDEAS.some(x=>x.i===v.i))return false;IDEAS.push(v);return true;
   case 'idr':if(!v.r||IDR.some(x=>x.r===v.r))return false;IDR.push(v);return true;
   case 'disp':if(DISP[v.p]===v.n)return false;DISP[v.p]=v.n;return true;
+  case 'prod':if(!addProd(v))return false;CUST.push(v);return true;
   case 'ppd':if(PPD[v.p]===v.n)return false;PPD[v.p]=v.n;return true;
   case 'ph':if(PH[v.p]===v.d)return false;PH[v.p]=v.d;return true}return false}
 async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -232,7 +236,7 @@ async function sync(){
   try{
     while(OUT.length){const part=OUT.slice(0,25);await rpc('md_push',{c:CODE,evs:part});const ids=new Set(part.map(e=>e.i));OUT=OUT.filter(e=>!ids.has(e.i));keep('md_out',OUT)}
     for(;;){const rows=await rpc('md_pull',{c:CODE,since:Math.max(0,SEQ-40)});let max=SEQ;const last=new Map(),list=[];
-      rows.forEach(r=>{if(r.seq>max)max=r.seq;const d=r.data;if(!d)return;if(d.e==='tx'||d.e==='del'||d.e==='idea'||d.e==='idr')list.push(d);else last.set(d.e+':'+(d.e==='bar'?d.v.c:d.e==='rate'?d.v.p+'|'+d.v.k:d.v.p),d)});
+      rows.forEach(r=>{if(r.seq>max)max=r.seq;const d=r.data;if(!d)return;if(d.e==='tx'||d.e==='del'||d.e==='idea'||d.e==='idr'||d.e==='prod')list.push(d);else last.set(d.e+':'+(d.e==='bar'?d.v.c:d.e==='rate'?d.v.p+'|'+d.v.k:d.v.p),d)});
       list.concat([...last.values()]).forEach(d=>{if(applyEv(d))changed=true});
       const adv=max>SEQ;SEQ=max;keep('md_seq',SEQ);if(rows.length<300||!adv)break}
     syncErr=false;
@@ -242,7 +246,7 @@ async function sync(){
   dot();
 }
 function dot(){const e=document.getElementById('st');if(!e)return;e.textContent=!CODE?'🔗':OUT.length?'⏳ '+OUT.length:syncErr?'📴':'✓';e.style.background=!CODE?'#e0b100':OUT.length||syncErr?'rgba(255,255,255,.18)':'#178a4c'}
-function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));Object.keys(DISP).forEach(p=>OUT.push({i:uid(),e:'disp',v:{p,n:DISP[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
+function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));CUST.forEach(c=>OUT.push({i:uid(),e:'prod',v:c}));Object.keys(DISP).forEach(p=>OUT.push({i:uid(),e:'disp',v:{p,n:DISP[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
 const S={lang:load('md_lang','ur'),view:'home',mode:null,cat:null,day:ymd(new Date()),pend:null};
 const t=k=>T[S.lang][k];
 const n1=p=>PPC[p.id]||p.ppc0,ppd=p=>PPD[p.id]||1,ppc=p=>n1(p)*ppd(p);
@@ -286,10 +290,10 @@ function ideasV(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   h+=L.length?L.map(x=>{const d=new Date(x.t);return '<div class="idea"><small class="num">'+esc(x.name||'')+' · '+d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</small><p class="u">'+esc(x.text)+'</p>'+IDR.filter(r=>r.i===x.i).sort((a,b)=>a.t-b.t).map(r=>'<div class="rep u"><b>'+t('reply')+':</b> '+esc(r.text)+'</div>').join('')+'</div>'}).join(''):'<div class="empty u">'+t('none')+'</div>';
   return h}
 function micUI(){const b=document.getElementById('mic');if(b){b.style.background=REC?'var(--bad)':'var(--out)';b.lastElementChild.textContent=t(REC?'listening':'speak')}}
-function scanBtn(){return (S.mode==='see'?'':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
+function scanBtn(){return (S.mode==='see'?'<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button>':'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
   (S.pend?'<div class="link-banner u">'+t('pick')+' <span class="num">'+esc(S.pend)+'</span> <button class="lang" style="background:var(--ink)" data-a="drop">'+t('cancel')+'</button></div>':'')}
 function cats(){
-  return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+c.p.length+'</small></div></button>').join('')+'</div>';
+  return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+PRODS.filter(p=>p.cat===c).length+'</small></div></button>').join('')+'</div>';
 }
 function prods(){
   const st=stockAll();
@@ -412,6 +416,9 @@ const A={
    if(S.mode==='see')optSheet(p);else qtySheet(p,S.mode)},
  close(){closeSheet()},
  saled(){saleSheet()},
+ addp(){openSheet('<div class="top"><h2 class="u">➕ '+t('addP')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><label class="u" for="pcat">'+t('pCat')+'</label><select id="pcat" class="u">'+CATS.map(c=>'<option value="'+c.k+'"'+(S.cat===c?' selected':'')+'>'+c.ic+' '+(S.lang==='ur'?c.ur:c.en)+'</option>').join('')+'</select><label class="u" for="pname">'+t('pName')+'</label><div class="field"><input id="pname" autocomplete="off" style="direction:inherit;font-size:20px"></div><button class="go" data-a="addpok"><span>✓</span><span class="u">'+t('save')+'</span></button>','see')},
+ addpok(){const name=(document.getElementById('pname').value||'').trim(),k=document.getElementById('pcat').value;if(!name){toast(t('needName'),true);return}
+   const c={id:'x:'+uid(),k,name};addProd(c);CUST.push(c);keep('md_cust',CUST);emit('prod',c);S.cat=CATS.find(x=>x.k===k);S.view='prods';render();optSheet(BYID[c.id]);toast('✓ '+t('saved'))},
  mic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;if(REC){try{REC.stop()}catch(e){}return}
    const r=new SR();r.lang=S.lang==='ur'?'ur-PK':'en-US';r.interimResults=false;r.continuous=false;
    r.onresult=e=>{const tx=Array.from(e.results).map(x=>x[0].transcript).join(' ');S.draft=((S.draft||'')+' '+tx).trim();const ta=document.getElementById('idea');if(ta)ta.value=S.draft};
