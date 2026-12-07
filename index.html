@@ -55,6 +55,9 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 .gbox span{font-size:19px;font-weight:800}
 .gbox b{font-size:30px;font-weight:800}
 .gbox small{grid-column:1/-1;font-size:14px;opacity:.92}
+.dbox{background:#6d28d9;color:#fff;border-radius:20px;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dbox span{font-size:19px;font-weight:800}
+.dbox b{font-size:26px;font-weight:800}
 .salebox{width:100%;box-shadow:0 4px 0 rgba(0,0,0,.2);background:var(--out);color:#fff;border-radius:20px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .salebox span{font-size:22px;font-weight:800}
 .salebox b{font-size:34px;font-weight:800}
@@ -162,12 +165,12 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 /* ---------- words ---------- */
 const T={
 ur:{app:'مانی ڈرنکس',in:'مال آیا',inS:'خریداری کا مال گودام میں',out:'دکان کو بھیجا',outS:'گودام سے دکان',see:'سٹاک دیکھیں',seeS:'تصویر دبائیں، مزید آپشن کھلیں گے',day:'آج کا حساب',dayS:'روزانہ کی خریداری اور ترسیل',
-scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'آج کیا کیا بکا',gTotal:'گودام میں کل مال',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
+scan:'بارکوڈ سکین کریں',carton:'کاٹن',box:'ڈبہ',piece:'پیس',inCarB:'ایک کاٹن میں ڈبے',inBox:'ایک ڈبے میں پیس',total:'کل',rate:'ریٹ',buy:'خرید ریٹ (ایک کاٹن)',sell:'فروخت',profit:'منافع',cost:'لاگت',amount:'رقم',sale:'سیل',atBuy:'خرید ریٹ',ideas:'آئیڈیا اور مشورے',ideasS:'بول کر یا لکھ کر بتائیں',speak:'بول کر بتائیں',listening:'سن رہا ہے… رکنے کے لیے دبائیں',ideaPh:'یہاں لکھیں…',send:'بھیجیں',yourName:'آپ کا نام',noMic:'اس فون میں بولنے کی سہولت نہیں۔ لکھ کر بھیجیں۔',micErr:'آواز نہیں سنی گئی۔ دوبارہ کوشش کریں۔',sent:'بھیج دیا',saleD:'اس دن کیا کیا بکا',gTotal:'گودام میں کل مال',purch:'خریداری',disp:'دکان ڈسپلے',dispS:'دکان میں لگا ہوا مال',setDisp:'ڈسپلے کی مقدار لکھیں',gOpen:'پچھلے دن سے آیا',buyCost:'خرید',noCost:'جن چیزوں کا خرید ریٹ نہیں لگا، ان کا منافع شامل نہیں۔',reply:'جواب',atSell:'سیل ریٹ',save:'محفوظ کریں',godam:'گودام',shop:'دکان',inCar:'ایک کاٹن میں پیس',photo:'تصویر لگائیں',bar:'بارکوڈ جوڑیں',barOk:'بارکوڈ جڑا ہوا ہے',
 saved:'محفوظ ہو گیا',pick:'یہ بارکوڈ نیا ہے۔ نیچے سے اس کی چیز چنیں۔',linked:'بارکوڈ جڑ گیا',noRead:'بارکوڈ نہیں پڑھا گیا۔ قریب سے صاف تصویر لیں۔',retry:'دوبارہ تصویر لیں',typeIt:'یا نمبر لکھیں',ok:'ٹھیک',
 low:'گودام میں اتنا مال نہیں ہے',entries:'اندراج',none:'کوئی اندراج نہیں',del:'یہ اندراج ہٹائیں؟',yes:'ہاں، ہٹائیں',no:'نہیں',today:'آج',
 trial:'آزمائشی ورژن: اندراج ابھی صرف اسی فون میں محفوظ ہوتے ہیں۔',reading:'پڑھ رہا ہے…',cancel:'بارکوڈ چھوڑیں',conn:'فون آپس میں جوڑیں',code:'دکان کا کوڈ',codeH:'پہلا فون جو کوڈ رکھے، وہی کوڈ ہر فون میں ڈالیں (کم از کم 4 ہندسے)۔',badCode:'کوڈ غلط ہے',noNet:'انٹرنیٹ نہیں ہے',joined:'فون جڑ گیا',synced:'سب کچھ محفوظ ہے',pending:'بھیجنا باقی ہے',syncNow:'ابھی بھیجیں',solo:'یہ فون ابھی جڑا نہیں۔ اندراج صرف اسی فون میں ہیں۔'},
 en:{app:'Mani Drinks',in:'Stock In',inS:'Purchased goods into godam',out:'Sent to Shop',outS:'Godam to shop',see:'See Stock',seeS:'Tap a picture for more options',day:'Today',dayS:'Daily purchase and transfer record',
-scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
+scan:'Scan barcode',carton:'Carton',box:'Dabba',piece:'Piece',inCarB:'Dabbas in one carton',inBox:'Pieces in one dabba',total:'Total',rate:'Rates',buy:'Purchase rate (one carton)',sell:'Sale',profit:'Profit',cost:'Cost',amount:'Amount',sale:'Sale',atBuy:'purchase rate',ideas:'Ideas',ideasS:'Tell us by voice or text',speak:'Speak your idea',listening:'Listening… tap to stop',ideaPh:'Write here…',send:'Send',yourName:'Your name',noMic:'This phone cannot take voice. Please type it.',micErr:'Could not hear. Try again.',sent:'Sent',saleD:'What sold today',gTotal:'Total stock in godam',purch:'Purchases',disp:'Shop display',dispS:'Stock kept on display in the shop',setDisp:'Enter the display quantity',gOpen:'Brought forward',buyCost:'Purchase cost',noCost:'Products without a purchase rate are left out of the profit.',reply:'Reply',atSell:'sale rate',save:'Save',godam:'Godam',shop:'Shop',inCar:'Pieces in one carton',photo:'Add photo',bar:'Link barcode',barOk:'Barcode linked',
 saved:'Saved',pick:'New barcode. Pick its product below.',linked:'Barcode linked',noRead:'Could not read the barcode. Take a closer, clear photo.',retry:'Take photo again',typeIt:'Or type the number',ok:'OK',
 low:'Not enough stock in godam',entries:'entries',none:'No entries',del:'Remove this entry?',yes:'Yes, remove',no:'No',today:'Today',
 trial:'Trial version: entries are saved on this phone only for now.',reading:'Reading…',cancel:'Drop barcode',conn:'Connect the phones',code:'Shop code',codeH:'The first phone sets the code. Enter the same code on every phone (at least 4 characters).',badCode:'Wrong code',noNet:'No internet',joined:'Phone connected',synced:'Everything is saved',pending:'waiting to upload',syncNow:'Upload now',solo:'This phone is not connected yet. Entries are on this phone only.'}
@@ -204,12 +207,12 @@ CATS.forEach(c=>c.p.forEach(([name,ppc])=>{const p={id:c.k+':'+name,cat:c,name,p
 const mem={};
 function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return k in mem?mem[k]:d}}
 function keep(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
-let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]);
+let TX=load('md_tx',[]),BAR=load('md_bar',{}),PPC=load('md_ppc',{}),PH=load('md_ph',{}),PPD=load('md_ppd',{}),RATE=load('md_rate',{}),IDEAS=load('md_ideas',[]),IDR=load('md_idr',[]),DISP=load('md_disp',{});
 let OUT=load('md_out',[]),SEQ=load('md_seq',0),CODE=load('md_code',''),DEL=load('md_del',{});
 const SB='https://ytqwaniyrwippvaoldjg.supabase.co',KEY='sb_publishable_goUM701a3rJoAwaIu7aPDg_M7A73Lc1';
 const uid=()=>Date.now()+'-'+Math.floor(Math.random()*1e6);
 function emit(e,v,i){OUT.push({i:i||uid(),e,v});keep('md_out',OUT);dot();sync()}
-function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ppd',PPD);keep('md_rate',RATE);keep('md_ideas',IDEAS);keep('md_idr',IDR);keep('md_ph',PH);keep('md_del',DEL)}
+function saveAll(){TX.sort((a,b)=>a.t-b.t);keep('md_tx',TX);keep('md_bar',BAR);keep('md_ppc',PPC);keep('md_ppd',PPD);keep('md_rate',RATE);keep('md_disp',DISP);keep('md_ideas',IDEAS);keep('md_idr',IDR);keep('md_ph',PH);keep('md_del',DEL)}
 function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
   case 'tx':if(DEL[v.i]||TX.some(x=>x.i===v.i))return false;TX.push(v);return true;
   case 'del':if(DEL[v])return false;DEL[v]=1;TX=TX.filter(x=>x.i!==v);return true;
@@ -218,6 +221,7 @@ function applyEv(ev){const v=ev&&ev.v;if(v==null)return false;switch(ev.e){
   case 'rate':{const r=RATE[v.p]||(RATE[v.p]={});if(r[v.k]===v.n)return false;r[v.k]=v.n;return true}
   case 'idea':if(!v.i||IDEAS.some(x=>x.i===v.i))return false;IDEAS.push(v);return true;
   case 'idr':if(!v.r||IDR.some(x=>x.r===v.r))return false;IDR.push(v);return true;
+  case 'disp':if(DISP[v.p]===v.n)return false;DISP[v.p]=v.n;return true;
   case 'ppd':if(PPD[v.p]===v.n)return false;PPD[v.p]=v.n;return true;
   case 'ph':if(PH[v.p]===v.d)return false;PH[v.p]=v.d;return true}return false}
 async function rpc(fn,body){const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -238,7 +242,7 @@ async function sync(){
   dot();
 }
 function dot(){const e=document.getElementById('st');if(!e)return;e.textContent=!CODE?'🔗':OUT.length?'⏳ '+OUT.length:syncErr?'📴':'✓';e.style.background=!CODE?'#e0b100':OUT.length||syncErr?'rgba(255,255,255,.18)':'#178a4c'}
-function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
+function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));Object.keys(DISP).forEach(p=>OUT.push({i:uid(),e:'disp',v:{p,n:DISP[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
 const S={lang:load('md_lang','ur'),view:'home',mode:null,cat:null,day:ymd(new Date()),pend:null};
 const t=k=>T[S.lang][k];
 const n1=p=>PPC[p.id]||p.ppc0,ppd=p=>PPD[p.id]||1,ppc=p=>n1(p)*ppd(p);
@@ -294,12 +298,12 @@ function prods(){
 function day(){
   const d=new Date(S.day+'T12:00:00'),isT=S.day===ymd(new Date());
   const rows=k=>{const l=TX.filter(x=>x.d===S.day&&x.k===k).slice().reverse();
-    return l.length?l.map(x=>{const p=BYID[x.p];if(!p)return '';return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+(k==='in'?' · '+t('atBuy')+' <span class="num">'+(costVal(x)?money(costVal(x)):'–')+'</span> · '+t('atSell')+' <span class="num">'+(txVal(x)?money(txVal(x)):'–')+'</span>':(txVal(x)?' · <span class="num">'+money(txVal(x))+'</span>':''))+'</span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
+    return l.length?l.map(x=>{const p=BYID[x.p];if(!p)return '';const v=k==='in'?costVal(x):txVal(x);return '<div class="row '+(k==='out'?'o':'')+'">'+pic(p)+'<div class="mid"><b class="ltr">'+esc(p.name)+'</b><span class="u">'+fmt(x.q,p)+' · <span class="num">'+(v?money(v):'Rs –')+'</span></span></div><button class="del" data-a="del" data-i="'+x.i+'" aria-label="remove">✕</button></div>'}).join(''):'<div class="empty u">'+t('none')+'</div>'};
   return '<div class="daynav"><button data-a="day" data-n="-1" aria-label="previous day">'+(S.lang==='ur'?'→':'←')+'</button><b class="num">'+(isT?'<span class="u">'+t('today')+'</span> · ':'')+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</b><button data-a="day" data-n="1" aria-label="next day" '+(isT?'disabled style="opacity:.3"':'')+'>'+(S.lang==='ur'?'←':'→')+'</button></div>'+
-   (function(){const L=TX.filter(x=>x.d===S.day),a=L.reduce((n,x)=>n+(x.k==='in'?txVal(x):0),0),o=L.reduce((n,x)=>n+(x.k==='out'?txVal(x):0),0),b=L.reduce((n,x)=>n+(x.k==='in'?costVal(x):0),0);DAYV={a,o,b};
-     const G=godamAt(S.day),G0=godamAt(S.day,true);
-     return '<div class="gbox"><span class="u">🏬 '+t('gTotal')+'</span><b class="num">'+money(G.cv)+'</b><small class="u">'+t('atSell')+' <span class="num">'+money(G.sv)+'</span> · '+t('gOpen')+' <span class="num">'+money(G0.cv)+'</span></small></div><button class="salebox" data-a="saled"><span class="u">'+t('sale')+' ›</span><b class="num">'+money(a-o)+'</b></button><div class="sum"><div><b class="num sm">'+money(b)+'</b><span class="u">'+t('in')+' · '+t('atBuy')+'</span></div><div><b class="num sm">'+money(a)+'</b><span class="u">'+t('in')+' · '+t('atSell')+'</span></div><div class="o" style="grid-column:1/-1"><b class="num sm">'+money(o)+'</b><span class="u">'+t('out')+' · '+t('atSell')+'</span></div></div>'})()+
-   '<div class="sec u"><i></i>'+t('in')+' · <span class="num">'+money(DAYV.b)+'</span></div>'+rows('in')+'<div class="sec o u"><i></i>'+t('out')+' · <span class="num">'+money(DAYV.o)+'</span></div>'+rows('out');
+   (function(){const L=TX.filter(x=>x.d===S.day),o=L.reduce((n,x)=>n+(x.k==='out'?txVal(x):0),0),b=L.reduce((n,x)=>n+(x.k==='in'?costVal(x):0),0),R=saleRows(S.day),pf=R.reduce((n,r)=>n+(r.c!=null?r.v-r.c:0),0);DAYV={o,b};
+     const G=godamAt(S.day);
+     return '<div class="gbox"><span class="u">🏬 '+t('gTotal')+'</span><b class="num">'+money(G.cv)+'</b><small class="u">'+t('atSell')+' <span class="num">'+money(G.sv)+'</span></small></div><button class="salebox" data-a="saled"><span class="u">'+t('sale')+' ›</span><b class="num">'+money(o)+'</b></button><div class="sum"><div><b class="num sm">'+money(b)+'</b><span class="u">'+t('purch')+'</span></div><div class="o"><b class="num sm" style="color:var(--'+(pf<0?'bad':'in')+')">'+money(pf)+'</b><span class="u">'+t('profit')+'</span></div></div><div class="dbox"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></div>'})()+
+   '<div class="sec u"><i></i>'+t('purch')+' · <span class="num">'+money(DAYV.b)+'</span></div>'+rows('in')+'<div class="sec o u"><i></i>'+t('out')+' = '+t('sale')+' · <span class="num">'+money(DAYV.o)+'</span></div>'+rows('out');
 }
 
 /* ---------- sheets ---------- */
@@ -316,8 +320,9 @@ function txVal(x){if(x.s!=null)return x.s;const p=BYID[x.p];if(!p)return 0;const
 function stockVal(q,p){if(q<=0)return 0;const C=ppc(p),D=ppd(p),n={c:0,d:0,p:0};if(n1(p)>1){n.c=Math.floor(q/C);q%=C}if(D>1){n.d=Math.floor(q/D);q%=D}n.p=q;return saleVal(p,n)}
 function godamAt(day,before){const m={};TX.forEach(x=>{if(before?x.d<day:x.d<=day)m[x.p]=(m[x.p]||0)+(x.k==='in'?x.q:-x.q)});let sv=0,cv=0;
   Object.keys(m).forEach(id=>{const p=BYID[id],q=m[id];if(!p||q<=0)return;sv+=stockVal(q,p)||0;const c=unitCost(p);if(c)cv+=q*c.p});return {sv:Math.round(sv),cv:Math.round(cv)}}
-function saleRows(day){const m={};TX.filter(x=>x.d===day).forEach(x=>{const r=m[x.p]||(m[x.p]={q:0,v:0}),sg=x.k==='in'?1:-1;r.q+=sg*x.q;r.v+=sg*txVal(x)});
+function saleRows(day){const m={};TX.filter(x=>x.d===day&&x.k==='out').forEach(x=>{const r=m[x.p]||(m[x.p]={q:0,v:0});r.q+=x.q;r.v+=txVal(x)});
   return Object.keys(m).map(id=>{const p=BYID[id],r=m[id];if(!p)return null;const c=unitCost(p);return {p,q:r.q,v:r.v,c:c?Math.round(r.q*c.p):null}}).filter(r=>r&&(r.q||r.v)).sort((a,b)=>b.v-a.v)}
+function dispTotal(){let v=0;Object.keys(DISP).forEach(id=>{const p=BYID[id];if(p)v+=stockVal(DISP[id],p)||0});return Math.round(v)}
 function saleSheet(){const R=saleRows(S.day),v=R.reduce((n,r)=>n+r.v,0),K=R.filter(r=>r.c!=null),c=K.reduce((n,r)=>n+r.c,0),pf=K.reduce((n,r)=>n+r.v-r.c,0),miss=R.length>K.length;
   let h='<div class="top"><h2 class="u">'+t('saleD')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div>';
   h+='<div class="salebox" style="box-shadow:none"><span class="u">'+t('sale')+'</span><b class="num">'+money(v)+'</b></div>';
@@ -332,14 +337,14 @@ function qtySheet(p,mode){
   if(!(Q&&Q.p===p))Q={p,mode,u:'c',n:{c:'',d:'',p:''}};
   const g=(stockAll()[p.id]||{g:0}).g,pcs=qPcs(),W={c:'carton',d:'box',p:'piece'},un=[];
   un.push(['c','📦',ppc(p)],['d','🗃️',ppd(p)],['p','🔹',1]);
-  let h=head(p,t('godam')+': '+fmt(g,p));
+  let h=head(p,mode==='disp'?t('setDisp'):t('godam')+': '+fmt(g,p));
   if(un.length>1)h+='<div class="units" style="grid-template-columns:repeat('+un.length+',1fr)">'+un.map(([k,ic,n])=>'<button class="unit" data-a="unit" data-u="'+k+'" aria-pressed="'+(Q.u===k)+'"><span class="big">'+ic+'</span><span class="u">'+t(W[k])+'</span><b class="num cnt">'+(Q.n[k]||'0')+'</b><small class="num">× '+n+'</small></button>').join('')+'</div>';
   h+='<div class="sz"><button data-a="setn" data-w="ppc" data-f="q"><span class="u">1 '+t('carton')+' =</span> <b class="num">'+n1(p)+'</b> <span class="u">'+t('box')+'</span> ✎</button><button data-a="setn" data-w="ppd" data-f="q"><span class="u">1 '+t('box')+' =</span> <b class="num">'+ppd(p)+'</b> <span class="u">'+t('piece')+'</span> ✎</button><button data-a="rates" data-f="q">💰 <span class="u">'+t('rate')+'</span> ✎</button></div>';
   h+='<div class="qty"><b class="num">'+(Q.n[Q.u]||'0')+'</b><span class="u">'+t(W[Q.u])+'</span></div>';
   if(pcs)h+='<div class="tot u">'+t('total')+': '+fmt(pcs,p)+(un.length>1?' <span class="num">= '+pcs+'</span> '+t('piece'):'')+(saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0})!=null?' · <span class="num">'+money(saleVal(p,{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}))+'</span>':'')+'</div>';
   if(mode==='out'&&pcs>g)h+='<div class="warn u">⚠ '+t('low')+'</div>';
   h+=padH('key')+'<button class="go" data-a="save" '+(pcs?'':'disabled')+'><span>✓</span><span class="u">'+t('save')+'</span></button>';
-  openSheet(h,mode);
+  openSheet(h,mode==='disp'?'see':mode);
 }
 let N=null;
 function numSheet(){const p=N.p,isR=N.w==='rate',W={b:t('buy'),c:t('sell')+': '+t('carton'),d:t('sell')+': '+t('box'),p:t('sell')+': '+t('piece')};
@@ -354,7 +359,8 @@ function rateSheet(p){const r=RATE[p.id]||{},c=unitCost(p),W={c:'carton',d:'box'
 function optSheet(p){
   const st=stockAll()[p.id]||{g:0,s:0},hasBar=Object.keys(BAR).some(b=>BAR[b]===p.id);
   openSheet(head(p)+(function(){const c=unitCost(p),v=q=>{const x=stockVal(q,p);return '<em class="num">'+(x==null?'Rs –':money(x))+'</em>'};
-     return '<div class="two"><div><b class="u">'+fmt(st.g,p)+'</b>'+v(st.g)+'<span class="u">'+t('godam')+'</span></div><div><b class="u">'+fmt(st.s,p)+'</b>'+v(st.s)+'<span class="u">'+t('shop')+'</span></div></div>'+(c?'<div class="tot u">'+t('atBuy')+': '+t('godam')+' <span class="num">'+money(Math.max(0,st.g)*c.p)+'</span> · '+t('shop')+' <span class="num">'+money(Math.max(0,st.s)*c.p)+'</span></div>':'')})()+
+     const dq=DISP[p.id]||0;
+     return '<div class="two"><div><b class="u">'+fmt(st.g,p)+'</b>'+v(st.g)+'<span class="u">'+t('godam')+'</span></div><button data-a="oq" data-m="disp" style="border-radius:16px;padding:10px;text-align:center;background:#ede9fe"><b class="u" style="display:block;font-size:22px;font-weight:800">'+fmt(dq,p)+'</b>'+v(dq)+'<span class="u" style="font-size:14px;color:var(--mute)">'+t('disp')+' ✎</span></button></div>'+(c?'<div class="tot u">'+t('atBuy')+': '+t('godam')+' <span class="num">'+money(Math.max(0,st.g)*c.p)+'</span></div>':'')})()+
    '<div class="opts"><button class="opt in" data-a="oq" data-m="in"><span class="big">📥</span><span class="u">'+t('in')+'</span></button><button class="opt out" data-a="oq" data-m="out"><span class="big">🏪</span><span class="u">'+t('out')+'</span></button>'+
    '<button class="opt" data-a="photo"><span class="big">🖼️</span><span class="u">'+t('photo')+'</span></button><button class="opt" data-a="scanlink"><span class="big">'+(hasBar?'✅':'📷')+'</span><span class="u">'+t(hasBar?'barOk':'bar')+'</span></button></div>'+
    '<button class="step" data-a="rates"><span class="u">💰 '+t('rate')+'</span><b class="num">'+((RATE[p.id]||{}).p?money(RATE[p.id].p):'–')+' ✎</b></button><button class="step" data-a="setn" data-w="ppc"><span class="u">'+t('inCarB')+'</span><b class="num">'+n1(p)+' ✎</b></button><button class="step" data-a="setn" data-w="ppd"><span class="u">'+t('inBox')+'</span><b class="num">'+ppd(p)+' ✎</b></button>','see');
@@ -416,6 +422,7 @@ const A={
  unit(el){Q.u=el.dataset.u;qtySheet(Q.p,Q.mode)},
  key(el){Q.n[Q.u]=padKey(Q.n[Q.u],el.dataset.d);qtySheet(Q.p,Q.mode)},
  save(){const pcs=qPcs();if(!pcs)return;const p=Q.p,now=new Date();
+   if(Q.mode==='disp'){DISP[p.id]=pcs;keep('md_disp',DISP);emit('disp',{p:p.id,n:pcs});Q=null;render(true);optSheet(p);toast('✓ '+t('saved'));return}
    const x={i:uid(),t:now.getTime(),d:ymd(now),p:p.id,k:Q.mode,q:pcs,n:{c:+Q.n.c||0,d:+Q.n.d||0,p:+Q.n.p||0}};if(Q.mode==='in'&&unitCost(p))x.a=Math.round(pcs*unitCost(p).p);{const sv=saleVal(p,x.n);if(sv!=null)x.s=sv}TX.push(x);
    const ok=keep('md_tx',TX);emit('tx',x,x.i);closeSheet();render();toast('✓ '+t('saved'),!ok)},
  setn(el){const f=el.dataset.f==='q';N={p:f?Q.p:O,w:el.dataset.w,n:'',f};numSheet()},
