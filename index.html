@@ -32,6 +32,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-of
 .bar.in{background:var(--in)} .bar.out{background:var(--out)} .bar.see{background:var(--see)}
 .bar h1{margin:0;font-size:22px;font-weight:800;flex:1;min-width:0}
 .bar .back{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.2);font-size:26px;font-weight:800;color:#fff;flex:none}
+.bar .hb{padding:4px 10px;font-size:20px;background:rgba(255,255,255,.28)}
 .bar .lang{padding:6px 14px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:16px;flex:none}
 main{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
 main .row{margin-top:-6px}
@@ -293,7 +294,7 @@ function render(quiet){
   const tone=S.mode==='in'?'in':S.mode==='out'?'out':S.mode==='see'?'see':'';
   const title=v==='home'?t('app'):v==='day'?t('day'):v==='ideas'?t('ideas'):(S.cat&&v==='prods'?(S.lang==='ur'?S.cat.ur:S.cat.en):t(S.mode));
   h+='<header class="bar '+tone+'">'+(v==='home'?'':'<button class="back" data-a="back" aria-label="back">'+(S.lang==='ur'?'→':'←')+'</button>')+
-     '<h1 class="u">'+esc(title)+'</h1><button class="lang num" id="st" data-a="conn" aria-label="sync"></button><button class="lang" data-a="lang">'+(S.lang==='ur'?'EN':'اردو')+'</button></header><main>';
+     '<h1 class="u">'+esc(title)+'</h1>'+(S.mode==='see'&&(v==='cats'||v==='prods')?(v==='cats'&&!S.browse?'<button class="lang hb" data-a="browse" aria-label="categories">📂</button>':'<button class="lang hb" data-a="addp" aria-label="add product" style="font-size:26px;font-weight:800;line-height:1;padding:4px 14px">+</button>'):'')+'<button class="lang num" id="st" data-a="conn" aria-label="sync"></button><button class="lang" data-a="lang">'+(S.lang==='ur'?'EN':'اردو')+'</button></header><main>';
   if(v==='home')h+=home();else if(v==='cats')h+=cats();else if(v==='prods')h+=prods();else if(v==='ideas')h+=ideasV();else h+=day();
   app.innerHTML=h+'</main>';if(!quiet)window.scrollTo(0,0);dot();
 }
@@ -313,12 +314,11 @@ function ideasV(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   h+=L.length?L.map(x=>{const d=new Date(x.t);return '<div class="idea"><small class="num">'+esc(x.name||'')+' · '+d.getDate()+'/'+(d.getMonth()+1)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+'</small><p class="u">'+esc(x.text)+'</p>'+IDR.filter(r=>r.i===x.i).sort((a,b)=>a.t-b.t).map(r=>'<div class="rep u"><b>'+t('reply')+':</b> '+esc(r.text)+'</div>').join('')+'</div>'}).join(''):'<div class="empty u">'+t('none')+'</div>';
   return h}
 function micUI(){const b=document.getElementById('mic');if(b){b.style.background=REC?'var(--bad)':'var(--out)';b.lastElementChild.textContent=t(REC?'listening':'speak')}}
-function scanBtn(){return (S.mode==='see'?'<div class="seg"><button data-a="tab" data-t="g" aria-pressed="'+(S.tab!=='d')+'"><span class="u">🏬 '+t('godam')+'</span><b class="num">'+money(godamAt(ymd(new Date())).cv)+'</b></button><button data-a="tab" data-t="d" aria-pressed="'+(S.tab==='d')+'"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></button></div>'+(!S.browse?'':'<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button><p class="note u" style="margin:0">'+t('holdTip')+'</p>'):'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
+function scanBtn(){return (S.mode==='see'?'<div class="seg"><button data-a="tab" data-t="g" aria-pressed="'+(S.tab!=='d')+'"><span class="u">🏬 '+t('godam')+'</span><b class="num">'+money(godamAt(ymd(new Date())).cv)+'</b></button><button data-a="tab" data-t="d" aria-pressed="'+(S.tab==='d')+'"><span class="u">🏪 '+t('disp')+'</span><b class="num">'+money(dispTotal())+'</b></button></div>'+(!S.browse?'':'<p class="note u" style="margin:0">'+t('holdTip')+'</p>'):'<button class="scan" data-a="scan"><span class="big">📷</span><span class="u">'+t('scan')+'</span></button>')+
   (S.pend?'<div class="link-banner u">'+t('pick')+' <span class="num">'+esc(S.pend)+'</span> <button class="lang" style="background:var(--ink)" data-a="drop">'+t('cancel')+'</button></div>':'')}
 function seeList(){const d=S.tab==='d',m=d?dispAll():(function(){const st=stockAll(),o={};Object.keys(st).forEach(k=>o[k]=st[k].g);return o})();
   const R=PRODS.filter(p=>!gone(p)&&m[p.id]).sort(byName);
-  return scanBtn()+(R.length?'<div class="list">'+R.map(p=>{const q=m[p.id],c=unitCost(p),v=d?sval(q,p):(c&&q>0?q*c.p:0);return '<button class="lrow" data-a="prod" data-id="'+esc(p.id)+'">'+pic(p)+'<span class="ln ltr">'+esc(p.name)+'</span><span class="lq"><b class="u"'+(q<0?' style="color:var(--bad)"':'')+'>'+fmt(q,p)+'</b><small class="num">'+(v?money(Math.round(v)):'')+'</small></span></button>'}).join('')+'</div>':'<div class="empty u">'+t('none')+'</div>')+
-   '<button class="scan" style="background:var(--see)" data-a="addp"><span class="big">➕</span><span class="u">'+t('addP')+'</span></button><button class="scan" style="background:var(--card);color:var(--ink);box-shadow:0 3px 0 var(--line)" data-a="browse"><span class="big">📂</span><span class="u">'+t('allP')+'</span></button>'}
+  return scanBtn()+(R.length?'<div class="list">'+R.map(p=>{const q=m[p.id],c=unitCost(p),v=d?sval(q,p):(c&&q>0?q*c.p:0);return '<button class="lrow" data-a="prod" data-id="'+esc(p.id)+'">'+pic(p)+'<span class="ln ltr">'+esc(p.name)+'</span><span class="lq"><b class="u"'+(q<0?' style="color:var(--bad)"':'')+'>'+fmt(q,p)+'</b><small class="num">'+(v?money(Math.round(v)):'')+'</small></span></button>'}).join('')+'</div>':'<div class="empty u">'+t('none')+'</div>')}
 function cats(){
   if(S.mode==='see'&&!S.browse)return seeList();
   return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>HID['cat:'+c.k]?'':'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+PRODS.filter(p=>p.cat===c&&!gone(p)).length+'</small></div></button>').join('')+'</div>';
