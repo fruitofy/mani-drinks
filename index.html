@@ -305,12 +305,13 @@ async function sync(){
 function dot(){const e=document.getElementById('st');if(!e)return;e.textContent=!CODE?'🔗':OUT.length?'⏳ '+OUT.length:syncErr?'📴':'✓';e.style.background=!CODE?'#e0b100':OUT.length||syncErr?'rgba(255,255,255,.18)':'#178a4c'}
 function migrate(){if(load('md_mig',0))return;TX.forEach(x=>OUT.push({i:x.i,e:'tx',v:x}));Object.keys(BAR).forEach(c=>OUT.push({i:uid(),e:'bar',v:{c,p:BAR[c]}}));Object.keys(PPC).forEach(p=>OUT.push({i:uid(),e:'ppc',v:{p,n:PPC[p]}}));Object.keys(PPD).forEach(p=>OUT.push({i:uid(),e:'ppd',v:{p,n:PPD[p]}}));Object.keys(RATE).forEach(p=>Object.keys(RATE[p]).forEach(k=>OUT.push({i:uid(),e:'rate',v:{p,k,n:RATE[p][k]}})));CUST.forEach(c=>OUT.push({i:uid(),e:'prod',v:c}));DTX.forEach(x=>OUT.push({i:x.i,e:'dtx',v:x}));EXP.forEach(x=>OUT.push({i:x.i,e:'exp',v:x}));Object.keys(HID).forEach(p=>OUT.push({i:uid(),e:'hide',v:{p,n:HID[p]}}));Object.keys(DISP).forEach(p=>OUT.push({i:uid(),e:'disp',v:{p,n:DISP[p]}}));Object.keys(PH).forEach(p=>OUT.push({i:uid(),e:'ph',v:{p,d:PH[p]}}));keep('md_out',OUT);keep('md_mig',1)}
 const S={lang:load('md_lang','ur'),view:'home',mode:null,cat:null,day:ymd(new Date()),pend:null};
-const t=k=>T[S.lang][k];
+const DRK={pepsi:1,coke:1,next:1,nestle:1,water:1},ALT={ur:{box:'پیٹ',inCarB:'ایک کاٹن میں پیٹ',inBox:'ایک پیٹ میں پیس'},en:{box:'Pet',inCarB:'Pets in one carton',inBox:'Pieces in one pet'}};let TP=null;
+const t=k=>(TP&&DRK[TP.cat.k]&&ALT[S.lang][k])||T[S.lang][k];
 const n1=p=>PPC[p.id]||p.ppc0,ppd=p=>PPD[p.id]||1,ppc=p=>n1(p)*ppd(p);
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function stockAll(){const m={};TX.forEach(x=>{const s=m[x.p]||(m[x.p]={g:0,s:0});if(x.k==='in')s.g+=x.q;else{s.g-=x.q;s.s+=x.q}});return m}
-function fmt(q,p){const C=ppc(p),D=ppd(p),neg=q<0;if(D>1&&n1(p)<=1){}q=Math.abs(q);const a=[];
+function fmt(q,p){TP=p;const C=ppc(p),D=ppd(p),neg=q<0;if(D>1&&n1(p)<=1){}q=Math.abs(q);const a=[];
   if(n1(p)>1){const c=Math.floor(q/C);q%=C;if(c)a.push(c+' '+t('carton'))}
   if(D>1){const d=Math.floor(q/D);q%=D;if(d)a.push(d+' '+t('box'))}
   if(q||!a.length)a.push(q+' '+t('piece'));return (neg?'− ':'')+a.join(' + ')}
@@ -321,7 +322,7 @@ function pic(p){if(PH[p.id])return '<div class="pic"><img alt="" src="'+PH[p.id]
 
 /* ---------- screens ---------- */
 const app=document.getElementById('app'),veil=document.getElementById('veil');
-function render(quiet){
+function render(quiet){TP=null;
   document.body.className=S.lang;document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ur'?'rtl':'ltr';
   const v=S.view;let h='';
   const tone=S.mode==='in'?'in':S.mode==='out'?'out':S.mode==='see'?'see':'';
@@ -425,7 +426,7 @@ function dispAll(){const m={};Object.keys(DISP).forEach(id=>m[id]=DISP[id]);DTX.
 const dispQty=p=>dispAll()[p.id]||0;
 const sval=(q,p)=>q<0?-(stockVal(-q,p)||0):(stockVal(q,p)||0);
 function dispTotal(){const m=dispAll();let v=0;Object.keys(m).forEach(id=>{const p=BYID[id];if(!gone(p))v+=sval(m[id],p)});return Math.round(v)}
-function dispSheet(p){const q=dispQty(p);O=p;
+function dispSheet(p){TP=p;const q=dispQty(p);O=p;
   openSheet(head(p,t('disp'))+'<div class="dbox"><span class="u">'+fmt(q,p)+'</span><b class="num">'+money(sval(q,p))+'</b></div><div class="opts"><button class="opt in" data-a="oq" data-m="din"><span class="big">➕</span><span class="u">'+t('dIn')+'</span></button><button class="opt out" data-a="oq" data-m="dout"><span class="big">➖</span><span class="u">'+t('dOut')+'</span></button></div>','see')}
 function saleSheet(){const R=saleRows(S.day),v=R.reduce((n,r)=>n+r.v,0),K=R.filter(r=>r.c!=null),c=K.reduce((n,r)=>n+r.c,0),pf=K.reduce((n,r)=>n+r.v-r.c,0),miss=R.length>K.length;
   let h='<div class="top"><h2 class="u">'+t('saleD')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div>';
@@ -437,7 +438,7 @@ function saleSheet(){const R=saleRows(S.day),v=R.reduce((n,r)=>n+r.v,0),K=R.filt
 function costVal(x){if(x.a!=null)return x.a;const p=BYID[x.p],c=p&&unitCost(p);return c?Math.round(x.q*c.p):0}
 const unitCost=p=>{const b=(RATE[p.id]||{}).b;return b?{c:b,d:b/n1(p),p:b/ppc(p)}:null};
 function qPcs(){const p=Q.p,v=k=>parseInt(Q.n[k]||'0',10);return v('c')*ppc(p)+v('d')*ppd(p)+v('p')}
-function qtySheet(p,mode){
+function qtySheet(p,mode){TP=p;
   if(!(Q&&Q.p===p))Q={p,mode,u:'c',n:{c:'',d:'',p:''}};
   const g=(stockAll()[p.id]||{g:0}).g,pcs=qPcs(),W={c:'carton',d:'box',p:'piece'},un=[];
   un.push(['c','📦',ppc(p)],['d','🗃️',ppd(p)],['p','🔹',1]);
@@ -451,16 +452,16 @@ function qtySheet(p,mode){
   openSheet(h,mode==='din'?'in':mode==='dout'?'out':mode);
 }
 let N=null;
-function numSheet(){const p=N.p,isR=N.w==='rate',W={b:t('buy'),c:t('sell')+': '+t('carton'),d:t('sell')+': '+t('box'),p:t('sell')+': '+t('piece')};
+function numSheet(){TP=N.p;const p=N.p,isR=N.w==='rate',W={b:t('buy'),c:t('sell')+': '+t('carton'),d:t('sell')+': '+t('box'),p:t('sell')+': '+t('piece')};
   openSheet(head(p,isR?W[N.k]:t(N.w==='ppd'?'inBox':'inCarB'))+'<div class="qty"><b class="num">'+(N.n||'0')+'</b>'+(isR?'<span>Rs</span>':'')+'</div>'+padH('nkey',isR)+'<button class="go" data-a="nsave" '+(parseFloat(N.n||'0')?'':'disabled')+'><span>✓</span><span class="u">'+t('save')+'</span></button>','see')}
 let RF=false;
-function rateSheet(p){const r=RATE[p.id]||{},c=unitCost(p),W={c:'carton',d:'box',p:'piece'};
+function rateSheet(p){TP=p;const r=RATE[p.id]||{},c=unitCost(p),W={c:'carton',d:'box',p:'piece'};
   const pct=k=>{if(!c||!r[k])return '';const x=(r[k]-c[k])/c[k]*100;return '<em class="num" style="color:var(--'+(x<0?'bad':'in')+')">'+(x>=0?'+':'')+(Math.round(x*10)/10)+'%</em>'};
   let h=head(p,t('rate'))+'<button class="step" data-a="setr" data-k="b"><span class="u">'+t('buy')+'</span><b class="num">'+(r.b?money(r.b):'–')+' ✎</b></button>';
   if(c)h+='<div class="tot u">'+t('cost')+': '+t('box')+' <span class="num">'+money(c.d)+'</span> · '+t('piece')+' <span class="num">'+money(c.p)+'</span></div>';
   ['c','d','p'].forEach(k=>{h+='<button class="step" data-a="setr" data-k="'+k+'"><span class="u">'+t('sell')+': '+t(W[k])+'</span><span style="display:flex;gap:10px;align-items:center;direction:ltr">'+pct(k)+'<b class="num">'+(r[k]?money(r[k]):'–')+' ✎</b></span></button>'});
   h+='<button class="go" data-a="rdone"><span>✓</span><span class="u">'+t('ok')+'</span></button>';O=p;openSheet(h,'see')}
-function optSheet(p){
+function optSheet(p){TP=p;
   const st=stockAll()[p.id]||{g:0,s:0},hasBar=Object.keys(BAR).some(b=>BAR[b]===p.id);
   openSheet(head(p)+(function(){const c=unitCost(p),v=q=>{const x=stockVal(q,p);return '<em class="num">'+(x==null?'Rs –':money(x))+'</em>'};
      const dq=dispQty(p);
