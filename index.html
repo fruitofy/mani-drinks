@@ -123,6 +123,7 @@ textarea{width:100%;border:2px solid var(--line);border-radius:16px;padding:10px
 .cat .nm{font-size:20px}
 .cat .nm small{display:block;font-size:13px;color:var(--mute);font-weight:500;font-family:var(--lat);line-height:1.2}
 .badge{position:absolute;top:8px;inset-inline-start:8px;background:#fff;color:var(--ink);border-radius:999px;padding:2px 10px;font-weight:800;font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pcam{position:absolute;top:8px;inset-inline-end:8px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:1}
 .badge.zero{background:#f1f3f5;color:var(--mute)} .badge.neg{background:var(--bad);color:#fff}
 
 /* sheet */
@@ -211,7 +212,7 @@ body.ur .lrow .ln{text-align:right}
 <div id="veil"></div>
 <div id="toast" role="status"></div>
 <input type="file" id="fScan" accept="image/*" capture="environment" hidden>
-<input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
+<input type="file" id="fPhoto" accept="image/*" hidden>
 <script>
 /* ---------- words ---------- */
 const T={
@@ -359,11 +360,11 @@ function seeList(){const d=S.tab==='d',m=d?dispAll():(function(){const st=stockA
   return scanBtn()+(R.length?'<div class="list">'+R.map(p=>{const q=m[p.id],c=unitCost(p),v=d?sval(q,p):(c&&q>0?q*c.p:0);return '<button class="lrow" data-a="prod" data-id="'+esc(p.id)+'">'+pic(p)+'<span class="ln ltr">'+esc(p.name)+'</span><span class="lq"><b class="u"'+(q<0?' style="color:var(--bad)"':'')+'>'+fmt(q,p)+'</b><small class="num">'+(v?money(Math.round(v)):'')+'</small></span></button>'}).join('')+'</div>':'<div class="empty u">'+t('none')+'</div>')}
 function cats(){
   if(S.mode==='see'&&!S.browse)return seeList();
-  return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>HID['cat:'+c.k]?'':'<button class="tile cat" data-a="cat" data-i="'+i+'"><div class="pic" style="background:'+c.c+'">'+c.ic+'</div><div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+PRODS.filter(p=>p.cat===c&&!gone(p)).length+'</small></div></button>').join('')+'</div>';
+  return scanBtn()+'<div class="grid">'+CATS.map((c,i)=>HID['cat:'+c.k]?'':'<button class="tile cat" data-a="cat" data-i="'+i+'">'+(S.mode==='see'?'<span class="pcam" role="button" data-a="tphoto" data-k="cat:'+c.k+'" aria-label="change picture">📷</span>':'')+(PH['cat:'+c.k]?'<div class="pic"><img alt="" src="'+PH['cat:'+c.k]+'"></div>':'<div class="pic" style="background:'+c.c+'">'+c.ic+'</div>')+'<div class="nm u">'+(S.lang==='ur'?c.ur:c.en)+'<small class="num">'+PRODS.filter(p=>p.cat===c&&!gone(p)).length+'</small></div></button>').join('')+'</div>';
 }
 function prods(){
   const st=stockAll(),DA=dispAll();
-  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat&&!gone(p)).sort(byName).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge(S.mode==='see'&&S.tab==='d'?(DA[p.id]||0):(st[p.id]||{g:0}).g,p)+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
+  return scanBtn()+'<div class="grid p">'+PRODS.filter(p=>p.cat===S.cat&&!gone(p)).sort(byName).map(p=>'<button class="tile" data-a="prod" data-id="'+esc(p.id)+'">'+badge(S.mode==='see'&&S.tab==='d'?(DA[p.id]||0):(st[p.id]||{g:0}).g,p)+(S.mode==='see'?'<span class="pcam" role="button" data-a="tphoto" data-k="'+esc(p.id)+'" aria-label="change picture">📷</span>':'')+pic(p)+'<div class="nm ltr">'+esc(p.name)+'</div></button>').join('')+'</div>';
 }
 function day(){
   const d=new Date(S.day+'T12:00:00'),isT=S.day===ymd(new Date());
@@ -507,8 +508,9 @@ async function startScan(){
 }
 function failSheet(){openSheet('<div class="top"><h2 class="u">'+t('noRead')+'</h2><button class="x" data-a="close" aria-label="close">✕</button></div><button class="scan" data-a="rescan"><span class="big">📷</span><span class="u">'+t('retry')+'</span></button><label class="u" for="code">'+t('typeIt')+'</label><div class="field"><input id="code" inputmode="numeric" autocomplete="off"><button data-a="typed" class="u">'+t('ok')+'</button></div>','see')}
 document.getElementById('fScan').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;toast(t('reading'));const c=await readCode(f);if(c)gotCode(c);else failSheet()});
-document.getElementById('fPhoto').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f||!O)return;const p=O,img=new Image(),url=URL.createObjectURL(f);
-  img.onload=()=>{const z=200,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);PH[p.id]=c.toDataURL('image/jpeg',.6);keep('md_ph',PH);emit('ph',{p:p.id,d:PH[p.id]});render();optSheet(p);toast(t('saved'))};
+let PHT=null;
+document.getElementById('fPhoto').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f||!PHT)return;const key=PHT.key,p=PHT.p,img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const z=200,c=document.createElement('canvas');c.width=c.height=z;const m=Math.min(img.width,img.height);c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);URL.revokeObjectURL(url);PH[key]=c.toDataURL('image/jpeg',.6);keep('md_ph',PH);emit('ph',{p:key,d:PH[key]});render(true);if(p)optSheet(p);toast('✓ '+t('saved'))};
   img.onerror=()=>URL.revokeObjectURL(url);img.src=url});
 
 /* ---------- actions ---------- */
@@ -558,7 +560,8 @@ const A={
  setr(el){N={p:O,w:'rate',k:el.dataset.k,n:''};numSheet()},
  rdone(){const p=O;render(true);if(RF&&Q)qtySheet(Q.p,Q.mode);else optSheet(p)},
  oq(el){const p=O;Q=null;qtySheet(p,el.dataset.m);S.mode='see'},
- photo(){document.getElementById('fPhoto').click()},
+ photo(){PHT={key:O.id,p:O};document.getElementById('fPhoto').click()},
+ tphoto(el){PHT={key:el.dataset.k,p:null};document.getElementById('fPhoto').click()},
  scan(){scanFor=null;startScan()},
  scanlink(){const p=O;scanFor={link:p};startScan()},
  rescan(){document.getElementById('fScan').click()},
